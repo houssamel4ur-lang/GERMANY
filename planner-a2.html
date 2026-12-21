@@ -1,0 +1,1500 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123934"><meta name="description" content="خطة Deutsch Mastery من الصفر حتى A2: 18 سيمانة، ساعتين متواصلتين في النهار، وحدات الموقع وفيديوهات وتدريب امتحان Goethe"><title>خطة من الصفر حتى A2 | Deutsch Mastery</title><link rel="stylesheet" href="assets/style.css">
+<style>
+.pl-days{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.daycheck{background:#f3f8f5;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.daycheck input{width:17px;height:17px;vertical-align:-3px;accent-color:var(--teal)}
+.pl-week h3{margin:0;font-size:21px}
+.pl-weekhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pl-week p{margin:7px 0;font-size:14px}
+.pl-week a{color:var(--teal2);font-weight:800;text-decoration:underline}
+.pl-table{width:100%;border-collapse:collapse;font-size:14px}
+.pl-table th,.pl-table td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+.pl-table th{background:#eaf6f0;color:#285f54}
+.pl-res a{color:var(--teal2);font-weight:800;text-decoration:underline}
+@media print{.top,footer,.actions,.pl-noprint{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}}
+
+.pl-player{border:2px solid var(--teal,#0e806d);border-radius:16px;padding:18px;background:#fff}
+.pl-stepbar{height:10px;background:#e3efe9;border-radius:99px;overflow:hidden;margin:10px 0}
+.pl-stepbar>div{height:100%;background:var(--teal,#0e806d);transition:width .3s}
+.pl-nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.pl-nav button,.pl-bigbtn{background:var(--teal,#0e806d);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer}
+.pl-nav button.secondary{background:#e3efe9;color:var(--ink,#15363d)}
+.pl-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pl-grid button{border:1px solid #cfe0d8;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+.pl-grid button.done{background:#d5efe3}
+.pl-grid button.current{border-color:var(--teal,#0e806d);font-weight:700}
+.pl-de{direction:ltr;text-align:left;font-weight:600}
+.pl-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.pl-vocab div{border:1px solid #e3efe9;border-radius:10px;padding:8px}
+.pl-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border:1px solid #cfe0d8;border-radius:10px;background:#fff;cursor:pointer}
+.pl-opt.correct{background:#d5efe3;border-color:#0e806d}
+.pl-opt.wrong{background:#fde8e8;border-color:#c0392b}
+.pl-write{width:100%;min-height:110px;border:1px solid #cfe0d8;border-radius:10px;padding:10px}
+.pl-reveal{background:#f5f8f6;border:1px dashed #cfe0d8;border-radius:10px;padding:10px;margin-top:8px}
+
+.top nav,.top .navstart{display:none!important}
+.pl-simple{text-align:center;padding:34px 0 10px}
+.pl-simple h1{font-size:42px;margin:0 0 18px}
+.pl-simple .pl-toggle{justify-content:center;margin:0 0 14px}
+.pl-simple .pl-times{justify-content:center}
+.pl-simple .pl-bigbtn{font-size:21px;padding:16px 34px;margin:14px 0}
+.pl-all{margin-top:18px;text-align:right}
+#planDetails{margin:34px 0}
+#planDetails>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0}
+
+/*SCENARIO-CSS*/
+.sc-home{text-align:center}
+.sc-times{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.sc-times button{min-height:48px;padding:10px 18px;border-radius:99px;border:1px solid #cfe0d8;background:#fff;font-weight:700;cursor:pointer}
+.sc-times button.active{background:var(--teal,#0e806d);color:#fff}
+.sc-cards{display:grid;gap:10px;margin:16px auto;max-width:640px;text-align:right}
+.sc-card{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 16px;border:1px solid #cfe0d8;border-radius:12px;background:#fff;cursor:pointer;font-size:16px;text-align:right}
+.sc-card.done{background:#d5efe3}
+.sc-player{border:2px solid var(--teal,#0e806d);border-radius:16px;padding:18px;background:#fff;text-align:right}
+.sc-teacher{background:#eef7f2;border-right:4px solid var(--teal,#0e806d);border-radius:8px;padding:10px 14px;line-height:2}
+.sc-line{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid #e3efe9;border-radius:10px;padding:10px 12px;margin:8px 0}
+.sc-who{font-weight:800;color:var(--teal2,#0a5c4e);white-space:nowrap}
+.sc-speakbtn,.sc-recbtn{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--teal,#0e806d);background:#eaf6f0;font-weight:700;cursor:pointer}
+.sc-opt{display:block;width:100%;min-height:52px;text-align:right;margin:6px 0;padding:12px;border:1px solid #cfe0d8;border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.sc-opt.correct{background:#d5efe3;border-color:#0e806d}
+.sc-opt.wrong{background:#fde8e8;border-color:#c0392b}
+.sc-fill{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sc-fill input{flex:1;min-width:160px;min-height:52px;font-size:18px;padding:10px;border:1px solid #cfe0d8;border-radius:10px}
+.sc-fill button,.sc-check{min-height:52px;padding:10px 20px;border-radius:10px;border:0;background:var(--teal,#0e806d);color:#fff;font-weight:700;cursor:pointer}
+.sc-feedback{line-height:1.9;background:#f5f8f6;border-radius:8px;padding:8px 12px}
+.sc-table{width:100%;border-collapse:collapse;margin:10px 0}
+.sc-table td{border-bottom:1px solid #e3efe9;padding:10px}
+.sc-cardbox{background:#fbf7ea;border:1px solid #eadfba;border-radius:12px;padding:14px;line-height:2}
+.sc-write{width:100%;min-height:110px;border:1px solid #cfe0d8;border-radius:10px;padding:12px;font-size:16px}
+.sc-field{display:block;margin:10px 0}
+.sc-field input{width:100%;min-height:52px;font-size:17px;padding:10px;border:1px solid #cfe0d8;border-radius:10px}
+.sc-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.sc-nav button{min-height:56px;padding:12px 24px;border-radius:12px;border:0;background:var(--teal,#0e806d);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.sc-nav button.secondary{background:#e3efe9;color:var(--ink,#15363d)}
+.sc-bar{height:10px;background:#e3efe9;border-radius:99px;overflow:hidden;margin:10px 0}
+.sc-bar>div{height:100%;background:var(--teal,#0e806d)}
+.sc-map{text-align:right;max-width:680px;margin:18px auto;line-height:2}
+@media (max-width:640px){.sc-player{padding:14px}.pl-simple h1{font-size:34px}}
+</style></head><body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">D.</span><span>Deutsch Mastery</span></a><nav aria-label="التنقل"><a href="syllabus.html">الفهرس الرئيسي</a><a href="planner-a2.html">خطة 0 ← A2</a><a href="a1-skills.html">مهارات A1</a><a href="journey.html">لوحة التقدم</a><a href="review-primary.html">المراجعة</a><a href="quality.html">عن المنصة</a><a href="ai.html">محادثة AI بالألمانية</a></nav><a class="navstart" href="module.html?module=A1-01-M01">ابدأ التعلم ←</a></div></header>
+<main id="main">
+<div class="wrap">
+<section class="pl-simple" id="simpleStart"><h1>الألمانية من 0</h1><div class="pl-toggle" role="group" aria-label="طريقة العرض">
+<button type="button" id="viewBtnCurrent">العرض الحالي</button>
+<button type="button" id="viewBtnSessions">حصص</button>
+</div><!--SESSION-PLAYER-START-->
+<div id="viewSessions">
+<!--SCENARIO-START-->
+<div id="scenarioHome" class="sc-home"></div>
+<div id="scenarioPlayer" class="hidden"></div>
+<details id="legacySessions" class="pl-all"><summary>المسار الكامل من بعد وحدة التعارف والحياة اليومية</summary>
+<!--SCENARIO-END-->
+<div class="pl-times" role="group" aria-label="الوقت اليومي">
+<button type="button" data-minutes="30">30</button>
+<button type="button" data-minutes="45">45</button>
+<button type="button" data-minutes="60">60</button>
+<button type="button" data-minutes="90">90</button>
+<button type="button" data-minutes="120">ساعتين</button>
+</div>
+<p class="tiny" id="sessionSummary"></p>
+<div class="progress" aria-hidden="true"><div id="sessionProgressBar" style="width:0%"></div></div>
+<div id="sessionHome"></div>
+<div id="sessionPlayer" class="hidden"></div>
+</details>
+</div>
+<!--SESSION-PLAYER-END--></section>
+<div id="viewCurrent" class="hidden">
+<section class="section"><span class="overline">الخطة الأساسية</span><h2>18 سيمانة، سيمانة بسيمانة</h2>
+<p class="sub">السيمانات 1–10: مستوى A1 كامل (20 وحدة). السيمانات 11–17: مستوى A2 كامل (16 وحدة). السيمانة 18: تثبيت وامتحان تجريبي كامل. كل سيمانة فيها الهدف، الوحدات، القواعد، المفردات، الفيديو، مهمة هضرة، مهمة كتابة، واختبار السبت.</p>
+
+<article class="panel pl-week" id="week-1">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 1</h3></div>
+  <p><b>الهدف:</b> تقرا أي كلمة ألمانية بصوت صحيح وتعرف الحروف والحركات</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-01-M01">الأبجدية والحركات الألمانية</a> · <a href="module.html?module=A1-01-M02">مجموعات الحروف والأصوات الصعبة</a></p>
+  <p><b>القواعد:</b> بلا قواعد ثقيلة: غير الأصوات، الحروف المتحركة الطويلة والقصيرة، وä ö ü ß</p>
+  <p><b>المفردات:</b> 40 كلمة: الأرقام 0–20، أيام الأسبوع، كلمات التحية — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> تهجّى اسمك ومدينتك بالألمانية بصوت عالٍ، وقرا 20 كلمة من الدرس وسجل صوتك وقارنو مع صوت الموقع</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> كتب الأبجدية كاملة من راسك، و10 كلمات كتسمعهم من الموقع وكتكتبهم بلا ما تشوف</p>
+  <p><b>اختبار السبت:</b> اختبار إملاء: سمع 20 كلمة من وحدات السيمانة وكتبهم؛ الهدف 16/20 على الأقل</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w1d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w1d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-2">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 2</h3></div>
+  <p><b>الهدف:</b> تكمل النطق وتبدا تعرّف براسك</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-01-M03">النبر والتنغيم والتهجئة</a> · <a href="module.html?module=A1-02-M01">التحية والتعارف والتقديم الشخصي</a></p>
+  <p><b>القواعد:</b> sein وhaben في المضارع، والجملة البسيطة: فاعل + فعل + بقية الجملة</p>
+  <p><b>المفردات:</b> 50 كلمة: البلدان والجنسيات والمهن الأساسية — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> قدّم راسك في دقيقة: الاسم، منين نتا، فين ساكن، شنو كتدير، شنو كتتعلم</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> كتب تقديم شخصي من 6 حتى 8 جمل، ومن بعد عاود كتبو من راسك بلا ما تشوف الأصلي</p>
+  <p><b>اختبار السبت:</b> سجل تقديمك صوتياً وقارنو مع تسجيل السيمانة؛ واختبار مفردات 30 كلمة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w2d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w2d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-3">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 3</h3></div>
+  <p><b>الهدف:</b> تطلب بتهذيب وتفهم البيانات الأساسية وتبدا تصريف الأفعال</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-02-M02">الطلب المهذب والمحادثات والبيانات</a> · <a href="module.html?module=A1-03-M01">الضمائر وتصريف الأفعال في المضارع</a></p>
+  <p><b>القواعد:</b> الضمائر الشخصية، تصريف الأفعال المنتظمة في المضارع، وbitte/danke في الطلب</p>
+  <p><b>المفردات:</b> 60 كلمة: أرقام حتى 100، العنوان، رقم الهاتف، الإيميل — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> حوار قصير: كتطلب شي حاجة بتهذيب وكتعطي بياناتك (الاسم، العنوان، الرقم)</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> عمر استمارة بيانات وهمية بالألمانية، وكتب 8 جمل بأفعال مصرفة مع ضمائر مختلفة</p>
+  <p><b>اختبار السبت:</b> اختبار تصريف: 10 أفعال × الضمائر كاملة من راسك، بلا أخطاء في النهايات</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w3d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w3d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-4">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 4</h3></div>
+  <p><b>الهدف:</b> تبني جملة صحيحة وتسول وتجاوب</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-03-M02">بناء الجملة والأسئلة والأدوات</a> · <a href="module.html?module=A1-03-M03">الأسماء والجمع والنفي والملكية</a></p>
+  <p><b>القواعد:</b> ترتيب الجملة، أسئلة W- وأسئلة نعم/لا، der/die/das، الجمع، kein/nicht، الملكية mein/dein</p>
+  <p><b>المفردات:</b> 70 كلمة مع الأداة ديالها ديما: أغراض الدار والمدرسة — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> سول وجاوب بصوت عالٍ على 15 سؤال من الدرس، وبدّل الكلمات باش تولي على حياتك نتا</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> كتب 10 جمل على الأغراض اللي عندك مع النفي والملكية، وعاود كتبهم من راسك</p>
+  <p><b>اختبار السبت:</b> اختبار: 20 اسماً بالأداة والجمع ديالهم؛ أي اسم غلطتي فيه رجع ليه في المراجعة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w4d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w4d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-5">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 5</h3></div>
+  <p><b>الهدف:</b> تفرق بين الفاعل والمفعول وتستعمل حروف الجر والأمر</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-03-M04">النصب والداتيف في الجملة</a> · <a href="module.html?module=A1-03-M05">حروف الجر والأفعال والأمر</a></p>
+  <p><b>القواعد:</b> Akkusativ وDativ الأساسيين، حروف جر مهمة، والأمر (Imperativ) بتهذيب وبين الأصحاب</p>
+  <p><b>المفردات:</b> 70 كلمة: أفعال يومية مع المفعول ديالها — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> عطي تعليمات بصوت عالٍ: افتح، اجلس، اسمع، كتب… وبدّل بين صيغة الصاحب وصيغة الاحترام</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> كتب 10 جمل فيها مفعول مباشر ومفعول غير مباشر، وصحح الحالات بنفسك من الدرس</p>
+  <p><b>اختبار السبت:</b> اختبار حالات: 15 جملة خاصك تختار فيها الأداة الصحيحة في Akkusativ وDativ</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w5d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w5d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-6">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 6</h3></div>
+  <p><b>الهدف:</b> تربط الجمل وتقارن وتتكلم على المكان والزمان</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-03-M06">الروابط والصفات والمقارنة</a> · <a href="module.html?module=A1-03-M07">تراكيب الجمل والمكان والزمان</a></p>
+  <p><b>القواعد:</b> und/aber/denn، الصفات، المقارنة بـals، وتعابير المكان والزمان</p>
+  <p><b>المفردات:</b> 60 كلمة: صفات وصفية وتعابير وقت — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> قارن بصوت عالٍ بين جوج مدن/جوج أشخاص/جوج أوقات في النهار باستعمال المقارنة</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> فقرة قصيرة 8 جمل: نهارك العادي مع الروابط وتعابير الوقت</p>
+  <p><b>اختبار السبت:</b> اختبار قواعد A1 الشامل من تمارين الموقع على وحدات القواعد كاملة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w6d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w6d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-7">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 7</h3></div>
+  <p><b>الهدف:</b> تتكلم على العائلة والمهنة والروتين والهوايات</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-04-M01">الأسرة والمهنة والدراسة</a> · <a href="module.html?module=A1-04-M02">الوقت والتاريخ والروتين والهوايات</a></p>
+  <p><b>القواعد:</b> الساعة والتاريخ، الأفعال المنفصلة في الروتين اليومي</p>
+  <p><b>المفردات:</b> 80 كلمة: العائلة، المهن، الهوايات، أوقات النهار — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> احكي نهارك من الصباح حتى الليل في دقيقتين بصوت عالٍ، بالساعات</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> كتب جدول نهارك بالألمانية، ومن بعد فقرة على هوايتك وعلاش كتعجبك</p>
+  <p><b>اختبار السبت:</b> اختبار سماع من فيديو Nicos Weg A1: جاوب على أسئلة الدرس بلا ترجمة عربية</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w7d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w7d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-8">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 8</h3></div>
+  <p><b>الهدف:</b> تتسوق وتاكل وتوصف الدار والمدينة</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-04-M03">الطعام والتسوق والملابس</a> · <a href="module.html?module=A1-04-M04">المنزل والمدينة والتنقل والطقس</a></p>
+  <p><b>القواعد:</b> الكمية والثمن، es gibt، ووسائل النقل وحروف جر المكان</p>
+  <p><b>المفردات:</b> 90 كلمة: الماكلة، الملابس، غرف الدار، المدينة — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> محاكاة شراء: كتطلب، كتسول على الثمن، كتخلص — بصوت عالٍ بجوج الأدوار</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> لائحة تسوق + وصف دارك ولا حومتك في 8 جمل</p>
+  <p><b>اختبار السبت:</b> اختبار مفردات 40 كلمة من السيمانة + وصف صورة مدينة بصوت عالٍ دقيقة كاملة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w8d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w8d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-9">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 9</h3></div>
+  <p><b>الهدف:</b> الصحة والمواعيد والسفر، وتبدا مواقف الامتحان</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-04-M05">الصحة والمواعيد والسفر والدعوات</a> · <a href="module.html?module=A1-05-M01">التعريف بالنفس والوصف والمواقف</a></p>
+  <p><b>القواعد:</b> المواعيد والدعوات، وصف الأشخاص والأشياء بجمل مترابطة</p>
+  <p><b>المفردات:</b> 70 كلمة: الجسم، المرض، السفر، الدعوات — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> حجز موعد عند الطبيب بالتليفون (محاكاة)، ودعوة صاحب لشي نشاط مع الرد عليها</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> رسالة قصيرة: كتعتذر على موعد وكتقترح موعد جديد</p>
+  <p><b>اختبار السبت:</b> أول تدريب رسمي: جزء واحد من تدريب Goethe A1 المجاني بالتوقيت الحقيقي</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w9d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w9d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-10">
+  <div class="pl-weekhead"><span class="badge">A1</span><h3>السيمانة 10</h3></div>
+  <p><b>الهدف:</b> تسالي A1 وتختبر راسك بمستوى الامتحان الحقيقي</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A1-05-M02">الطلب والاتجاهات والكتابة</a> · <a href="module.html?module=A1-05-M03">الاستيعاب والاستعداد لامتحان A1</a></p>
+  <p><b>القواعد:</b> الاتجاهات في المدينة، الكتابة القصيرة المنظمة، مراجعة شاملة لقواعد A1</p>
+  <p><b>المفردات:</b> مراجعة كل مفردات A1 في صفحة المراجعة ديال الموقع، بلا كلمات جديدة كثيرة — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">فيديو DW Nicos Weg A1</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> اسأل على الطريق وجاوب عليه، وقدم راسك بلا تحضير في دقيقة ونص</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> رسالة A1 كاملة بالتوقيت (20 دقيقة) بحال الامتحان، ومن بعد صححها وعاود كتبها</p>
+  <p><b>اختبار السبت:</b> امتحان A1 تجريبي كامل من تدريب Goethe المجاني: Lesen + Hören + Schreiben + Sprechen بالتوقيت</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w10d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w10d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-11">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 11</h3></div>
+  <p><b>الهدف:</b> تدخل A2: الحالات بعمق والماضي التام</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-01-M01">مراجعة الحالات وحروف الجر</a> · <a href="module.html?module=A2-01-M02">الماضي التام وتصريف أفعاله</a></p>
+  <p><b>القواعد:</b> Perfekt بـhaben وsein، وحروف الجر مع الحالات بدقة أكثر</p>
+  <p><b>المفردات:</b> 70 كلمة: أفعال مع صيغة الماضي ديالها (Partizip II) — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> احكي شنو درتي البارح والسيمانة اللي فاتت بالماضي، دقيقتين بصوت عالٍ</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> يوميات مكتوبة على البارح في 10 جمل بالماضي التام، وعاود كتبها من راسك</p>
+  <p><b>اختبار السبت:</b> اختبار Perfekt: 20 فعلاً في الماضي مع الاختيار الصحيح بين haben وsein</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w11d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w11d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-12">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 12</h3></div>
+  <p><b>الهدف:</b> الضمائر والملكية والمفعولان، والصفات والمقارنة بعمق</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-01-M03">الضمائر والملكية والمفعولان</a> · <a href="module.html?module=A2-01-M04">الصفات والمقارنة والتفضيل</a></p>
+  <p><b>القواعد:</b> ضمائر المفعول، ترتيب المفعولين، نهايات الصفات الأساسية، والتفضيل (Superlativ)</p>
+  <p><b>المفردات:</b> 70 كلمة: صفات بدرجاتها الثلاث — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> قارن وفضّل بصوت عالٍ: أحسن مدينة، أسرع وسيلة نقل، أغلى حاجة شريتي</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> وصف شخص ولا مكان بالصفات والتفضيل في فقرة من 10 جمل</p>
+  <p><b>اختبار السبت:</b> اختبار: 15 جملة بضمائر مفعول + 10 مقارنات بالتفضيل</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w12d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w12d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-13">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 13</h3></div>
+  <p><b>الهدف:</b> الجمل التابعة والمستقبل والخطط والطلب المهذب</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-01-M05">الجمل التابعة والأسئلة والمصدر</a> · <a href="module.html?module=A2-01-M06">المستقبل والخطط والطلب المهذب</a></p>
+  <p><b>القواعد:</b> weil/dass/wenn والفعل في الأخير، المصدر مع zu، وخطط المستقبل والطلب بـwürde gern</p>
+  <p><b>المفردات:</b> 60 كلمة: تعابير الخطط والأسباب — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> تكلم على خططك للشهر الجاي وعلل كل خطة بـweil، دقيقتين</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> رسالة طلب مهذب + فقرة خطط مستقبلية مع الأسباب</p>
+  <p><b>اختبار السبت:</b> اختبار جمل تابعة: حوّل 12 جملة بسيطة لجمل بـweil/dass/wenn بلا خطأ في ترتيب الفعل</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w13d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w13d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-14">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 14</h3></div>
+  <p><b>الهدف:</b> المجهول والموصول والروابط الزمنية والجمل الطويلة</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-01-M07">المجهول والموصول وحروف الجر</a> · <a href="module.html?module=A2-01-M08">الروابط الزمنية والنفي والجمل الطويلة</a></p>
+  <p><b>القواعد:</b> Passiv الأساسي، جمل الموصول، als/wenn/bevor/nachdem، والنفي في الجمل الطويلة</p>
+  <p><b>المفردات:</b> 60 كلمة: روابط زمنية وتعابير ترتيب الأحداث — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> احكي قصة قصيرة بترتيب زمني واضح: أولاً، من بعد، قبل ما، ملي…</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> قصة مكتوبة من 12 جملة فيها روابط زمنية وجملة موصول واحدة على الأقل</p>
+  <p><b>اختبار السبت:</b> اختبار قواعد A2 الشامل من تمارين الموقع على وحدات A2-01 كاملة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w14d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w14d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-15">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 15</h3></div>
+  <p><b>الهدف:</b> الناس والعلاقات والسفر والسكن والعمل والخدمات</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-02-M01">الأشخاص والعلاقات والعادات</a> · <a href="module.html?module=A2-02-M02">السفر والسكن والعمل</a> · <a href="module.html?module=A2-02-M03">الخدمات والصحة والتسوق</a></p>
+  <p><b>القواعد:</b> تطبيق القواعد في مواقف حقيقية: الشكوى، الاستفسار، المقارنة بين عروض</p>
+  <p><b>المفردات:</b> 100 كلمة: العلاقات، السكن، العمل، الخدمات، الصحة — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> محاكاة: كتشتكي من مشكل في السكن ولا خدمة، وكتطلب الحل بتهذيب وحزم</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> إيميل رسمي قصير: استفسار على سكن ولا خدمة، بصيغة مهذبة صحيحة</p>
+  <p><b>اختبار السبت:</b> اختبار سماع A2 من Nicos Weg: فهم الفكرة العامة والتفاصيل بلا ترجمة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w15d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w15d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-16">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 16</h3></div>
+  <p><b>الهدف:</b> التقنية والبيئة والثقافة، والمدينة والتنظيم والمشاعر</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-02-M04">التقنية والبيئة والثقافة والرياضة</a> · <a href="module.html?module=A2-02-M05">المدينة والتنظيم والمشاعر</a> · <a href="module.html?module=A2-03-M01">السرد والمقارنة وإبداء الرأي</a></p>
+  <p><b>القواعد:</b> إبداء الرأي والتعليل: ich finde, dass… / meiner Meinung nach</p>
+  <p><b>المفردات:</b> 90 كلمة: التقنية، البيئة، المشاعر، تعابير الرأي — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> عطي رأيك في موضوع (الهاتف، الرياضة، المدينة) مع جوج أسباب ومثال، دقيقتين</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> فقرة رأي مكتوبة: مقدمة، سببان، خاتمة — في 12 جملة</p>
+  <p><b>اختبار السبت:</b> مناقشة محاكاة: رأي ورأي مضاد بصوت عالٍ، واختبار مفردات 40 كلمة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w16d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w16d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-17">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 17</h3></div>
+  <p><b>الهدف:</b> التخطيط والمراسلات والمحادثات، والاستعداد المباشر لامتحان A2</p>
+  <p><b>وحدات الموقع:</b> <a href="module.html?module=A2-03-M02">التخطيط والمراسلات والتواصل</a> · <a href="module.html?module=A2-03-M03">المحادثات والمراجعة وامتحان A2</a></p>
+  <p><b>القواعد:</b> الاتفاق على موعد ونشاط (بحال جزء Sprechen في الامتحان)، ورسائل A2 المنظمة</p>
+  <p><b>المفردات:</b> مراجعة مفردات A2 كاملة في صفحة المراجعة، والتركيز على الكلمات اللي كتغلط فيها — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> محاكاة Sprechen كاملة: أسئلة على راسك، حوار على حياتك، اتفاق على نشاط مع شريك وهمي</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> رسالتان A2 بالتوقيت (30 دقيقة للكتابة كاملة بحال الامتحان)، تصحيح وإعادة كتابة</p>
+  <p><b>اختبار السبت:</b> أجزاء رسمية من تدريب Goethe A2 المجاني بالتوقيت: Lesen 30 + Hören 30 دقيقة</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w17d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w17d7"> الأحد: خفيف</label></div>
+</article>
+<article class="panel pl-week" id="week-18">
+  <div class="pl-weekhead"><span class="badge">A2</span><h3>السيمانة 18</h3></div>
+  <p><b>الهدف:</b> سيمانة التثبيت والامتحان التجريبي الكامل</p>
+  <p><b>وحدات الموقع:</b> <a href="review-primary.html">صفحة المراجعة</a> · <a href="journey.html">لوحة التقدم</a></p>
+  <p><b>القواعد:</b> بلا قواعد جديدة: غير إصلاح الأخطاء اللي بانوا في الاختبارات</p>
+  <p><b>المفردات:</b> غير الكلمات اللي غلطتي فيها في المراجعة، حتى تولي نسبة الصح فوق 90% — ديما بالأداة der/die/das والجمع، وكررها في <a href="review-primary.html">مراجعة الموقع</a>.</p>
+  <p><b>الفيديو:</b> <a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">فيديو DW Nicos Weg A2</a> · <a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a> · <a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">سماع Easy German (Slow)</a></p>
+  <p><b>الهضرة (كل نهار في الحصة):</b> محاكاة Sprechen كاملة مرة أخرى وسجلها وقارنها مع السيمانة 17</p>
+  <p><b>الكتابة (كل نهار في الحصة):</b> إعادة كتابة أضعف رسالة عندك حتى تولي بلا أخطاء أساسية</p>
+  <p><b>اختبار السبت:</b> امتحان Goethe A2 تجريبي كامل بالتوقيت الحقيقي: Lesen 30 + Hören 30 + Schreiben 30 + Sprechen 15 دقيقة، وتصحيح كامل من بعد</p>
+  <p><b>الأحد:</b> حصة خفيفة ولا راحة: غير مراجعة سريعة في الموقع وسماع فيديو واحد، بلا دروس جديدة. النوم مزيان جزء من الخطة، ماشي كسل.</p>
+  <div class="pl-days"><label class="daycheck"><input type="checkbox" data-plan-check="w18d1"> الاثنين</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d2"> الثلاثاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d3"> الأربعاء</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d4"> الخميس</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d5"> الجمعة</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d6"> السبت: الاختبار</label><label class="daycheck"><input type="checkbox" data-plan-check="w18d7"> الأحد: خفيف</label></div>
+</article>
+</section>
+
+<section class="section"><span class="overline">اختيار مكثف</span><h2>نسخة 13 سيمانة المكثفة (طموحة)</h2>
+<p class="sub">نفس الوحدات والمهام، مضغوطة: كتدمج سيمانات متقاربة وكتقرا 3 وحدات في بعض السيمانات. صالحة غير إلا كنت قادر تحافظ على ساعتين متواصلتين كل نهار بلا انقطاع تقريباً. إلا فاتوك جوج أيام ولا كثر، رجع لخطة 18 سيمانة بلا ما تحس بالذنب: الهدف هو A2 صلب، ماشي السرعة في الورقة.</p>
+<div class="panel"><table class="pl-table">
+<tr><th>السيمانات</th><th>المحتوى</th></tr>
+<tr><td>1–2</td><td>سيمانات الخطة الأساسية 1 حتى 3: النطق، التعارف، الطلب المهذب، تصريف المضارع</td></tr>
+<tr><td>3–4</td><td>سيمانات 4 حتى 6: بناء الجملة، الحالات، حروف الجر، الروابط والمقارنة</td></tr>
+<tr><td>5–6</td><td>سيمانات 7 حتى 9: العائلة والروتين والتسوق والمدينة والصحة والسفر</td></tr>
+<tr><td>7</td><td>سيمانة 10: إنهاء A1 وامتحان A1 التجريبي الرسمي</td></tr>
+<tr><td>8–9</td><td>سيمانات 11 حتى 13: الماضي التام، المفعولان، الصفات، الجمل التابعة، المستقبل</td></tr>
+<tr><td>10</td><td>سيمانة 14: المجهول والموصول والروابط الزمنية</td></tr>
+<tr><td>11–12</td><td>سيمانات 15 حتى 17: مواضيع A2، الرأي، المراسلات، محاكاة الامتحان</td></tr>
+<tr><td>13</td><td>سيمانة 18: امتحان Goethe A2 التجريبي الكامل والتثبيت</td></tr>
+</table></div>
+</section>
+
+</div>
+<details id="planDetails"><summary>تفاصيل الخطة</summary><section class="hero"><div class="wrap herogrid"><div>
+<span class="eyebrow">خطة كاملة · من الصفر حتى A2</span>
+<h1>من 0 حتى <em>A2</em><br>بخطة واضحة، نهار بنهار.</h1>
+<p>ساعتين <b>متواصلتين</b> في النهار، في جلسة وحدة، لمدة <b>18 سيمانة</b> هي الخطة الأساسية الواقعية. الخطة مبنية على وحدات هاد الموقع نفسو: 20 وحدة A1 و16 وحدة A2، مع فيديوهات مجانية وتدريب رسمي على امتحان Goethe.</p>
+<div class="actions"><a class="btn light" href="#week-1">ابدأ السيمانة 1 ←</a><a class="btn ghost" href="#daily">شوف حصة النهار</a></div>
+<p style="font-size:12px;margin-top:15px">بصراحة: الموقع بوحدو ما كافيش لامتحان Goethe، حيت مازال قيد التطوير وبعض المواضيع بلا تدريب تفاعلي مستقل. داكشي علاش الخطة زايدة الفيديو والسماع والهضرة والكتابة والتدريب الرسمي على الامتحان.</p>
+</div><div class="showcase"><div class="eyebrow dark">0 → A2 · 18 WOCHEN</div><strong lang="de" dir="ltr">Jeden Tag<br>2 Stunden.</strong><p>كل نهار ساعتين متواصلتين</p><span class="badge">A1: 20 وحدة · A2: 16 وحدة</span></div></div></section>
+
+<div class="wrap">
+<section class="section"><span class="overline">قبل ما تبدا</span><h2>كيفاش تخدم هاد الخطة</h2>
+<p class="sub">الخطة الأساسية 18 سيمانة (داخلة في المدة الواقعية 16 حتى 24 سيمانة لأي واحد كيبدا من الصفر). كاينة حتى نسخة مكثفة ديال 13 سيمانة لتحت، ولكن هي طموحة بزاف وخاصها انضباط بلا انقطاع؛ إلا تعطلتي فيها ما يعنيش فشلتي، يعني غير رجع لخطة 18 سيمانة.</p>
+<div class="panel"><h3 style="margin-top:0">تقدمك في الخطة</h3>
+<div class="progress" aria-hidden="true"><div id="planProgressBar" style="width:0%"></div></div>
+<p class="tiny" id="planProgressText">علّم على الأيام اللي ساليتيهم في كل سيمانة، وغادي يتحفظ التقدم في هاد المتصفح بوحدو، بلا حساب وبلا تتبع خارجي.</p>
+<div class="controls pl-noprint"><button class="outline" type="button" onclick="window.print()">اطبع الخطة</button></div></div>
+</section>
+
+<section class="section" id="daily"><span class="overline">الحصة اليومية</span><h2>ساعتين متواصلتين: 120 دقيقة في جلسة وحدة</h2>
+<p class="sub">ماشي مقسمة على الصباح والمساء: جلسة وحدة متواصلة، فيها جوج استراحات قصار ديال 5 دقايق لداخل باش ما يعياش الدماغ. نفس الترتيب كل نهار، باش ما تبقاش تفكر «شنو ندير دابا» وتضيع الوقت.</p>
+<div class="panel"><table class="pl-table">
+<tr><th>الدقائق</th><th>شنو كتدير</th><th>فين</th></tr>
+<tr><td>0–15</td><td><b>مراجعة بالاسترجاع:</b> جاوب من راسك قبل ما تشوف الجواب. الكلمات والقواعد اللي غلطتي فيهم هما أهم حاجة في الحصة كاملة.</td><td><a href="review-primary.html">مراجعة الموقع</a></td></tr>
+<tr><td>15–50</td><td><b>الدرس الجديد:</b> وحدة السيمانة في الموقع، بالشرح العربي والتمارين وصوت النطق الألماني. أي كلمة جديدة كتبها بالأداة ديالها.</td><td>وحدات السيمانة لتحت</td></tr>
+<tr><td>50–55</td><td><b>استراحة 5 دقايق:</b> وقف، تحرك، شرب الماء. بلا تلفون.</td><td>—</td></tr>
+<tr><td>55–75</td><td><b>الفيديو:</b> حلقة من Nicos Weg في مستواك، ولا شرح بالعربية من Deutsch mit Mira على نفس موضوع السيمانة. سمع، وقف، عاود الجمل بصوت عالٍ.</td><td>روابط الفيديو في كل سيمانة</td></tr>
+<tr><td>75–95</td><td><b>سماع وهضرة بصوت عالٍ:</b> مهمة الهضرة ديال السيمانة. هضر بصوت مسموع ديما، وسجل راسك مرة في السيمانة على الأقل وقارن مع صوت الموقع. الغلط عادي، السكوت هو المشكل.</td><td>أزرار الصوت في دروس الموقع</td></tr>
+<tr><td>95–100</td><td><b>استراحة 5 دقايق.</b></td><td>—</td></tr>
+<tr><td>100–115</td><td><b>كتابة وإعادة كتابة:</b> مهمة الكتابة ديال السيمانة، ومن بعد صححها من الدرس وعاود كتب النسخة الصحيحة من راسك. إعادة الكتابة هي اللي كتثبت.</td><td>دفتر ولا ملف عندك</td></tr>
+<tr><td>115–120</td><td><b>نطق وإغلاق:</b> عاود 10 كلمات صعاب بصوت عالٍ مع صوت الموقع، وشوف تقدمك، وعلّم على النهار في هاد الصفحة.</td><td><a href="journey.html">لوحة التقدم</a></td></tr>
+</table>
+<p class="tiny">السبت: نفس الجلسة ولكن الاختبار ديال السيمانة كياخد بلاصة الدرس الجديد والفيديو. الأحد: خفيف ولا راحة، والنوم الكافي جزء من التعلم حيت الدماغ كيثبت الذاكرة في النوم.</p></div>
+</section>
+
+<section class="section"><span class="overline">طريقة العرض</span><h2>اختار كيفاش بغيتي تشوف الخطة</h2>
+<p class="sub">جوج اختيارات: العرض الحالي بالسيمانات والوحدات كيفما هو، ولا العرض على شكل حصص متكاملة: كتختار الوقت اليومي والحصة، وكتبدا والمحتوى كامل كيتدفق في بلاصة وحدة بلا دروس مفرقة. الاختيار ديالك كيتحفظ في هاد المتصفح، والتقدم ما كيضيعش ملي كتبدل العرض ولا الوقت.</p>
+
+<section class="section pl-res"><span class="overline">روابط الفيديو والامتحان</span><h2>كلشي اللي غادي تحتاج، مجموع هنا</h2>
+<p class="sub">الخطة مبنية على هاد الموقع. الروابط الخارجية غير جوج أنواع: فيديوهات مجانية، وتدريب رسمي على الامتحان من Goethe. ما كاين حتى تطبيق خارجي خاصك تتعلمو.</p>
+<div class="panel"><h3 style="margin-top:0">الفيديو</h3>
+<p><a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">DW Nicos Weg — A1</a>: مسلسل فيديو مجاني من Deutsche Welle كيتبع Nico في ألمانيا، بتمارين وقواعد ومفردات. استعملو في السيمانات 1–10، وبدّل لغة الشرح للعربية إلا لقيتي الاختيار في إعدادات الكورس.</p>
+<p><a href="https://learngerman.dw.com/en/beginners-with-prior-knowledge/c-36519797" target="_blank" rel="noopener">DW Nicos Weg — A2</a>: تكملة نفس المسلسل لمستوى A2. استعملو في السيمانات 11–18.</p>
+<p><a href="https://www.youtube.com/@DeutschmitMira" target="_blank" rel="noopener">Deutsch mit Mira — تعلم الألمانية مع ميرا</a>: قناة يوتيوب كتشرح الألمانية <b>بالعربية</b>، فيها سلسلة A1 من الصفر وسلسلة A2. استعملها ملي شي قاعدة في الموقع ما تفهماتش ليك مزيان وبغيتي شرح عربي آخر.</p>
+<p><a href="https://www.youtube.com/@EasyGerman?utm_source=skillcache&utm_medium=referral&utm_campaign=directory-listing" target="_blank" rel="noopener">Easy German على يوتيوب</a>: محادثات حقيقية بترجمة ألمانية وإنجليزية (ما فيهاش عربية). من السيمانة 7 للقدام، شوف غير فيديوهات Slow / Super Easy German، وركز على السماع والترجمة الألمانية، وتجاهل الإنجليزية.</p></div>
+<div class="panel"><h3 style="margin-top:0">امتحان Goethe الرسمي والتدريب المجاني</h3>
+<p><a href="https://www.goethe.de/ins/be/en/spr/prf/gzsd1/inf.html" target="_blank" rel="noopener">معلومات امتحان Goethe A1</a>: القراءة 25 دقيقة، السماع تقريباً 20، الكتابة 20، الهضرة 15 دقيقة في مجموعة.</p>
+<p><a href="https://www.goethe.de/en/spr/prf/ueb/pa1.html" target="_blank" rel="noopener">تدريب مجاني رسمي على امتحان A1</a>: مواد تدريب مجانية للأجزاء الأربعة، مبنية بحال الامتحان الحقيقي. استعملها في السيمانات 9 و10.</p>
+<p><a href="https://www.goethe.de/ins/de/en/prf/gzsd2.cfm" target="_blank" rel="noopener">معلومات امتحان Goethe A2</a>: امتحان للبالغين كيثبت مهارات بسيطة في مستوى A2، وGoethe كينصح بـ200 حتى 350 حصة ديال 45 دقيقة باش توصل لهاد المستوى.</p>
+<p><a href="https://www.goethe.de/ins/de/en/prf/gzsd2/wi2.html" target="_blank" rel="noopener">تفاصيل أجزاء امتحان A2</a>: Lesen القراءة 30 دقيقة، Hören السماع 30، Schreiben الكتابة 30، Sprechen الهضرة 15 دقيقة مع شريك.</p>
+<p><a href="https://www.goethe.de/en/spr/prf/ueb/pa2.html" target="_blank" rel="noopener">تدريب مجاني رسمي على امتحان A2</a>: اختبارات تدريبية مجانية بحال الامتحان الحقيقي، بالحلول والصوت. استعملها في السيمانات 17 و18.</p>
+<p class="tiny">التدريب والمعلومات مجانيين، ولكن الامتحان نفسو ماشي مجاني. الثمن والتواريخ كيتبدلو حسب المدينة والمركز، فخاصك تتحقق منهم عند مركز Goethe في المغرب قبل ما تقرر، وما تعتمد على حتى رقم قديم.</p></div>
+</section>
+
+<section class="section"><span class="overline">قبل الامتحان</span><h2>لائحة الجاهزية لامتحان A2</h2>
+<div class="panel">
+<p>ما تسجل في الامتحان حتى تجاوب بـ«آه» على هادو كاملين:</p>
+<ul>
+<li>ساليتي وحدات A1 العشرين ووحدات A2 الستاشر في الموقع، وعلّمتي على أيام الخطة.</li>
+<li>درتي امتحان A1 التجريبي الرسمي في السيمانة 10 ونجحتي فيه براحة.</li>
+<li>درتي امتحان A2 التجريبي الرسمي كامل بالتوقيت الحقيقي في السيمانة 18، وجاوبتي على الأغلبية ديال الأسئلة صح.</li>
+<li>كتقدر تهضر دقيقتين على راسك وحياتك وخططك بلا ما توقف بزاف، وكتتفق على نشاط وموعد مع شريك.</li>
+<li>كتقدر تكتب رسالة قصيرة منظمة في 30 دقيقة بلا أخطاء أساسية في ترتيب الجملة والحالات.</li>
+<li>المراجعة في الموقع ولات فوق 90% صح في مفردات A1 وA2.</li>
+<li>إلا شي نقطة ضعيفة، زيد سيمانة ولا جوج ديال التثبيت بحال السيمانة 18: هادا داخل في المدة الواقعية حتى 24 سيمانة، وماشي تأخير.</li>
+</ul></div>
+</section>
+
+<section class="section"><span class="overline">إلا تعطلتي</span><h2>شنو تدير إلا فاتك نهار ولا تعطلتي</h2>
+<div class="panel"><ul>
+<li><b>فاتك نهار واحد:</b> كمل عادي من فين وقفتي. ما تضاعفش الحصة، ما تديرش 4 سوايع غداً: التضاعيف كيعييك وكيخليك توقف كلياً.</li>
+<li><b>فاتوك 2 حتى 4 أيام:</b> أول حصة من بعد الرجوع تكون غير مراجعة في الموقع وسماع فيديو، ومن بعد كمل الخطة من نفس السيمانة وزيد أيامها.</li>
+<li><b>فاتاتك سيمانة ولا كثر:</b> عاود آخر سيمانة ساليتيها بنسخة خفيفة (مراجعة + هضرة + كتابة)، ومن بعد كمل. الخطة كتتزحزح، ما كتلغاش.</li>
+<li><b>سيمانة صعيبة بزاف:</b> عاودها مرة وحدة بلا ما تحس بالفشل. القواعد الثقيلة بحال الحالات والجمل التابعة عادي تحتاج جوج مرات.</li>
+<li><b>الاختبار ديال السبت ضعيف:</b> شوف فين غلطتي بالضبط، ورجع غير لدوك الوحدات في حصة المراجعة ديال السيمانة الجاية. ما تعاودش كلشي.</li>
+<li><b>القاعدة الذهبية:</b> الاستمرارية كتربح الكمال. ساعتين متواصلتين أغلب الأيام لمدة 18 سيمانة حسن من حماس سيمانة وحدة ومن بعد وقوف شهر.</li>
+</ul></div>
+</section>
+</section></div><!--details-close--></details>
+</div>
+</main>
+<footer><div class="wrap foot"><span>Deutsch Mastery — خطة من الصفر حتى A2</span><span><a href="index.html">الرئيسية</a> · <a href="syllabus.html">الفهرس</a> · <a href="review-primary.html">المراجعة</a> · <a href="journey.html">لوحة التقدم</a></span></div></footer>
+<script>
+(function(){
+  var KEY='dm-planner-a2-checks-v1';
+  var boxes=[].slice.call(document.querySelectorAll('[data-plan-check]'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
+  function render(){
+    var done=boxes.filter(function(b){return b.checked;}).length;
+    var pct=boxes.length?Math.round(done/boxes.length*100):0;
+    document.getElementById('planProgressBar').style.width=pct+'%';
+    document.getElementById('planProgressText').textContent='ساليتي '+done+' من '+boxes.length+' نهار ('+pct+'%). التقدم محفوظ في هاد المتصفح بوحدو.';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.getAttribute('data-plan-check')];
+    b.addEventListener('change',function(){
+      saved[b.getAttribute('data-plan-check')]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+
+<script src="data/session-content.js"></script>
+<script>
+/*SESSION-PLAYER-JS*/
+(function(){
+  var C=window.DM_SESSION_CONTENT;
+  var KEY='dm-planner-view-v2';
+  var state={view:'sessions',minutes:120,frontier:0,curStart:0,step:0,playing:false,doneSessions:{}};
+  try{
+    var old=JSON.parse(localStorage.getItem('dm-planner-view-v1')||'{}');
+    if(old.minutes)state.minutes=old.minutes;
+    if(typeof old.frontier==='number'){state.frontier=old.frontier;state.curStart=old.frontier;}
+    var s=JSON.parse(localStorage.getItem(KEY)||'{}');
+    ['minutes','frontier','curStart','step','playing','doneSessions'].forEach(function(k){if(s[k]!==undefined)state[k]=s[k];});
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  // material stream: topics in unit order with cumulative minutes
+  var STREAM=[],pos=0;
+  C.units.forEach(function(u){u.topics.forEach(function(tid){
+    var t=C.topics[tid];
+    STREAM.push({id:tid,start:pos,end:pos+t.minutes,minutes:t.minutes});
+    pos+=t.minutes;
+  });});
+  var TOTAL=pos;
+  var TEMPLATES={
+    30:[['warmup',4],['lesson',10],['vocab',4],['video',5],['speak',4],['write',2],['summary',1]],
+    45:[['warmup',5],['lesson',15],['vocab',5],['video',8],['speak',5],['write',5],['summary',2]],
+    60:[['warmup',8],['lesson',18],['vocab',8],['video',10],['speak',8],['write',5],['summary',3]],
+    90:[['warmup',10],['lesson',25],['vocab',10],['break',5],['video',15],['speak',10],['write',10],['summary',5]],
+    120:[['warmup',15],['lesson',35],['vocab',15],['break',5],['video',20],['speak',15],['write',10],['summary',5]]
+  };
+  var STEP_TITLES={warmup:'التسخين والمراجعة',lesson:'الدرس الجديد',vocab:'المفردات والتمارين',
+    break:'استراحة',video:'الفيديو والسماع',speak:'الهضرة والنطق بصوت عالٍ',
+    write:'الكتابة وإعادة الكتابة',summary:'النطق والملخص والإغلاق'};
+  function buildSessions(m){
+    var sessions=[],cur={parts:[],minutes:0,start:0},p=0;
+    STREAM.forEach(function(it){
+      var left=it.minutes,off=0;
+      while(left>0){
+        var room=m-cur.minutes,take=Math.min(room,left);
+        cur.parts.push({id:it.id,minutes:take,from:off,to:off+take,topicMinutes:it.minutes});
+        cur.minutes+=take;left-=take;off+=take;p+=take;
+        if(cur.minutes>=m){cur.end=p;sessions.push(cur);cur={parts:[],minutes:0,start:p};}
+      }
+    });
+    if(cur.parts.length){cur.end=p;sessions.push(cur);}
+    return sessions;
+  }
+  function durLabel(m){return m===120?'ساعتين':(m===60?'ساعة':m+' دقيقة');}
+  function sessionTopics(s){return s.parts.map(function(p){return C.topics[p.id];});}
+  function examplesHtml(t){
+    if(!t.examples.length)return '';
+    return '<ul>'+t.examples.map(function(e){
+      return '<li><span class="pl-de">'+esc(e[0])+'</span> — '+esc(e[1]||'')+'</li>';}).join('')+'</ul>';
+  }
+  function blockTitle(num,label,t){
+    return '<h4 class="pl-blocktitle"><span class="pl-blocknum">'+num+'</span>'+label
+      +' <span class="tiny">'+esc(t.title)+' · '+t.level+'</span></h4>';
+  }
+  function placeholder(text){return '<div class="pl-placeholder">'+text+'</div>';}
+  function teacher(text){return '<p class="pl-teacher">'+text+'</p>';}
+  function partSlice(arr,p){
+    if(!arr||!arr.length)return [];
+    if(p.from<=0&&p.to>=p.topicMinutes)return arr;
+    var a=Math.floor(arr.length*p.from/p.topicMinutes);
+    var b=Math.max(a+1,Math.ceil(arr.length*p.to/p.topicMinutes));
+    return arr.slice(a,Math.min(b,arr.length));
+  }
+  function goalExplHtml(p){
+    var t=C.topics[p.id];
+    var sents=(String(t.explanation||'').match(/[^.!؟]+[.!؟]?/g)||[]).map(function(x){return x.trim();}).filter(Boolean);
+    var part=partSlice(sents,p);
+    var cont=p.from>0;
+    return blockTitle('١',cont?'الشرح — تكملة':'الشرح',t)
+      +teacher(cont?'نكملو منين وقفنا، بلا ما نعاودو نفس الشرح:'
+        :'ركز معايا مزيان، غادي نشرح ليك «'+esc(t.title)+'» ببساطة:')
+      +'<p>'+esc(part.join(' ')||t.explanation)+'</p>';
+  }
+  function examplesBlockHtml(p){
+    var t=C.topics[p.id];
+    var body=t.examples.length?partSlice(t.examples,p).map(function(e){
+      return '<div class="pl-example"><span class="pl-de">'+esc(e[0])+'</span>'
+        +'<button type="button" class="pl-speakbtn" data-speak="'+esc(e[0])+'">اسمع النطق</button>'
+        +'<br>'+esc(e[1]||'')+'</div>';
+    }).join(''):'';
+    return blockTitle('٢','أمثلة ألمانية مع الترجمة',t)
+      +teacher('شوف هاد الأمثلة مزيان، وقرا كل وحدة بصوت عالٍ قبل ما تشوف الترجمة:')
+      +body;
+  }
+  function vocabBlockHtml(p){
+    var t=C.topics[p.id];
+    var body=t.vocab.length?'<div class="pl-vocab">'
+      +partSlice(t.vocab,p).map(function(v){return '<div><span class="pl-de">'+esc(v[0])+'</span><br>'+esc(v[1]||'')+'</div>';}).join('')
+      +'</div>':'';
+    return blockTitle('٣','المفردات الجديدة',t)
+      +teacher('هادو كلمات الدرس. قول كل كلمة بصوت عالٍ، وغطي المعنى بيدك وحاول تفتكرو قبل ما تشوفو:')
+      +body;
+  }
+  function exerciseBlockHtml(p){
+    var t=C.topics[p.id];
+    var body=t.questions.length?partSlice(t.questions,p).map(function(q,qi){
+      if(q.type==='say'){
+        return '<p><b>'+esc(q.prompt)+'</b></p>'
+          +'<div class="pl-example"><span class="pl-de">'+esc(q.answer)+'</span>'
+          +'<button type="button" class="pl-speakbtn" data-speak="'+esc(q.answer)+'">اسمع النطق</button></div>'
+          +'<button type="button" class="pl-opt" data-reveal="say-'+p.id+'-'+qi+'">قلتها بصوت عالي ✓</button>'
+          +'<div class="pl-reveal hidden" id="say-'+p.id+'-'+qi+'">'+esc(q.why||'')+'</div>';
+      }
+      if(q.type==='write'){
+        return '<p><b>'+esc(q.prompt)+'</b></p>'
+          +'<textarea class="pl-write" dir="ltr" placeholder="Schreib hier auf Deutsch …"></textarea>'
+          +'<button type="button" class="pl-opt" data-reveal="write-'+p.id+'-'+qi+'">شوف الجواب وقارن</button>'
+          +'<div class="pl-reveal hidden" id="write-'+p.id+'-'+qi+'"><span class="pl-de">'
+          +esc(q.answer)+'</span><br>'+esc(q.why||'')+'</div>';
+      }
+      return '<p><b>'+esc(q.prompt)+'</b></p>'
+        +q.options.map(function(o){
+          return '<button type="button" class="pl-opt" data-answer="'+esc(q.answer)+'" data-why="'+esc(q.why||'')+'" data-choice="'+esc(o)+'">'+esc(o)+'</button>';
+        }).join('')+'<p class="tiny" data-feedback></p>';
+    }).join(''):'<p>قول بصوت عالٍ جملة وحدة بكلمات هاد الدرس.</p>';
+    return blockTitle('٤','تدريب فوري على نفس النقطة',t)
+      +teacher('دابا دورك، جرب نتا بوحدك:')
+      +body;
+  }
+  function dialogueBlockHtml(p){
+    var t=C.topics[p.id],body='';
+    if(t.dialogue.length){
+      body=partSlice(t.dialogue,p).map(function(d){
+        return '<div class="pl-example"><span class="pl-de">'+esc(d[0])+'</span><br>'+esc(d[1]||'')+'</div>';
+      }).join('');
+    }
+    if(t.reading){
+      body+='<p class="pl-de">'+esc(t.reading)+'</p>';
+      if(t.translation)body+='<button type="button" class="pl-opt" data-reveal="tr-'+p.id+'">شوف الترجمة</button>'
+        +'<div class="pl-reveal hidden" id="tr-'+p.id+'">'+esc(t.translation)+'</div>';
+    }
+    if(!body){
+      var ex=t.examples[0];
+      body='<p>قول بصوت عالٍ: '
+        +(ex?'<span class="pl-de">'+esc(ex[0])+'</span>':'جملة بكلمات الدرس')+'</p>';
+    }
+    return blockTitle('٥','الاستعمال في حوار وموقف',t)
+      +teacher('مزيان، دابا غادي تستعمل هادشي في موقف حقيقي. قرا بصوت عالٍ:')
+      +body;
+  }
+  // ONE consistent lesson template, same order for every A1/A2 topic:
+  // 1 goal -> 2 explanation -> 3 examples -> 4 vocab -> 5 exercise -> 6 dialogue
+  // (7 one-line summary closes the session). Absent blocks show a consistent
+  // placeholder in the same slot; order never changes.
+  function lessonSubsteps(s,totalMinutes){
+    var defs=[
+      ['goal','١ · الشرح',0.30,goalExplHtml],
+      ['examples','٢ · أمثلة ألمانية',0.20,examplesBlockHtml],
+      ['vocab','٣ · المفردات الجديدة',0.20,vocabBlockHtml],
+      ['exercise','٤ · تدريب فوري',0.15,exerciseBlockHtml],
+      ['dialogue','٥ · حوار وموقف',0.15,dialogueBlockHtml]
+    ];
+    var subs=[];
+    s.parts.forEach(function(p){
+      defs.forEach(function(d){
+        subs.push({key:d[0],title:d[1]+' — '+C.topics[p.id].title,
+          weight:d[2]*p.minutes,body:d[3](p)});
+      });
+    });
+    var wsum=subs.reduce(function(a,x){return a+x.weight;},0),acc=0;
+    subs.forEach(function(x,i){
+      if(i===subs.length-1)x.minutes=totalMinutes-acc;
+      else{x.minutes=Math.max(1,Math.round(totalMinutes*x.weight/wsum));acc+=x.minutes;}
+    });
+    return subs;
+  }
+  function stepsFor(s,idx,sessions){
+    var tpl=TEMPLATES[state.minutes]||TEMPLATES[120];
+    // last session may be shorter: scale template to its minutes, exact sum
+    var mins=tpl.map(function(x){return x[1];});
+    if(s.minutes!==state.minutes){
+      var scale=s.minutes/state.minutes,acc=0;
+      mins=tpl.map(function(x,i){
+        if(i===tpl.length-1)return s.minutes-acc;
+        var v=Math.max(1,Math.round(x[1]*scale));acc+=v;return v;
+      });
+    }
+    var topics=sessionTopics(s),level=topics[0].level;
+    var alloc={};tpl.forEach(function(x,i){alloc[x[0]]=mins[i];});
+    var expanded=[];
+    tpl.forEach(function(x){
+      if(x[0]==='lesson'){
+        lessonSubsteps(s,alloc.lesson+alloc.vocab).forEach(function(sub){expanded.push(sub);});
+      }else if(x[0]==='vocab'){
+        // vocab/exercise/dialogue already inside template substeps
+      }else{
+        expanded.push({key:x[0],title:STEP_TITLES[x[0]],minutes:alloc[x[0]],body:null});
+      }
+    });
+    var prev=STREAM.filter(function(it){return it.end<=s.start;}).slice(-2);
+    return expanded.map(function(x,i){
+      var key=x.key,body=x.body||'';
+      if(key==='warmup'){
+        body=idx===0
+          ?teacher('أهلاً بيك، أنا معاك خطوة بخطوة. نبداو بالحروف الألمانية، قولهم بصوت عالٍ معايا:')
+            +'<p class="pl-de">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ä ö ü ß</p>'
+          :teacher('قبل الجديد، فكرني شنو تعلمتي: قول بصوت عالٍ اللي كتفتكر، ومن بعد قارن:')
+            +prev.map(function(it){
+              var t=C.topics[it.id];
+              return '<p><b>'+esc(t.title)+'</b></p>'+examplesHtml(t);
+            }).join('');
+      }else if(body){
+        // template substep body already built
+      }else if(key==='break'){
+        body=teacher('استراحة قصيرة. تحرك، شرب الماء، وبعد عينيك على الشاشة. من بعد نكملو مع بعضنا.');
+      }else if(key==='video'){
+        body=teacher('دابا سمع نفس الموضوع في فيديو، ووقف وعاود الجمل بصوت عالٍ من بعد كل جملة:')
+          +'<ul>'
+          +'<li><a href="'+C.videos[level]+'" target="_blank" rel="noopener">فيديو DW Nicos Weg '+level+'</a></li>'
+          +'<li><a href="'+C.videos.mira+'" target="_blank" rel="noopener">شرح بالعربية: Deutsch mit Mira</a></li>'
+          +(level==='A2'?'<li><a href="'+C.videos.easy+'" target="_blank" rel="noopener">سماع Easy German (Slow)</a></li>':'')
+          +'</ul>';
+      }else if(key==='speak'){
+        var sents=[];
+        topics.forEach(function(t){t.examples.forEach(function(e){sents.push(e[0]);});});
+        body=teacher('دابا دور لسانك. عاود من بعدي بصوت عالٍ، جملة بجملة:')
+          +'<ul>'
+          +sents.slice(0,6).map(function(x){return '<li class="pl-de">'+esc(x)+'</li>';}).join('')
+          +'</ul>'
+          +teacher('ومن بعد هضر دقيقة بصوت عالٍ على موضوع الحصة بكلماتك نتا. الغلط عادي، وقارن صوتك مع النموذج: هادا تصحيح ذاتي، ما كاين لا أستاذ لا AI كيسمعك هنا.');
+      }else if(key==='write'){
+        var task='';
+        topics.forEach(function(t){if(!task&&t.writing)task=t.writing;});
+        if(!task)task='كتب 5 حتى 8 جمل على موضوع الحصة باستعمال كلماتها الجديدة.';
+        var model=topics.map(function(t){return t.reading||t.examples.map(function(e){return e[0];}).join(' ');}).join(' ');
+        body=teacher('دابا كتب نتا بوحدك، ومن بعد قارن مع الجواب النموذجي وصحح أخطاءك:')
+          +'<p><b>المهمة:</b> '+esc(task)+'</p>'
+          +'<textarea class="pl-write" dir="ltr" placeholder="Schreib hier auf Deutsch …"></textarea>'
+          +'<button type="button" class="pl-opt" data-reveal="modelAnswer">شوف الجواب النموذجي وقارن</button>'
+          +'<div class="pl-reveal hidden" id="modelAnswer"><p class="pl-de">'+esc(model)+'</p></div>';
+      }else if(key==='summary'){
+        var words=[];
+        topics.forEach(function(t){t.vocab.forEach(function(v){words.push(v[0]);});});
+        body='<h4 class="pl-blocktitle"><span class="pl-blocknum">٦</span>خلاصة الحصة</h4>'
+          +teacher('مزيان، قربنا نساليو. عاود هاد الكلمات مرة أخيرة بصوت عالٍ باش تثبت:')
+          +(words.length?'<p><span class="pl-de">'+esc(words.slice(0,10).join(' · '))+'</span></p>':'');
+      }
+      return {key:key,title:x.title,minutes:x.minutes,body:body};
+    });
+  }
+  function currentSession(sessions){
+    for(var i=0;i<sessions.length;i++){
+      if(state.curStart>=sessions[i].start&&state.curStart<sessions[i].end)return i;
+    }
+    return sessions.length-1;
+  }
+  function renderHome(sessions){
+    var m=state.minutes,weeks=Math.ceil(sessions.length/6);
+    document.getElementById('sessionSummary').textContent=
+      sessions.length+' حصة · '+weeks+' سيمانة';
+    var doneMin=Object.keys(state.doneSessions||{}).filter(function(k){
+      return k.indexOf(m+':')===0;}).length*m;
+    document.getElementById('sessionProgressBar').style.width=
+      Math.round(Math.min(doneMin,TOTAL)/TOTAL*100)+'%';
+    var ci=currentSession(sessions),cs=sessions[ci];
+    var started=state.frontier>0||state.step>0||ci>0;
+    var home='<div>'
+      +'<p><b>الحصة '+(ci+1)+' — '+durLabel(m)+'</b> · '
+      +sessionTopics(cs).map(function(t){return esc(t.title);}).join(' · ')+'</p>'
+      +'<button type="button" class="pl-bigbtn" data-start="'+ci+'">'
+      +(started?'كمل الحصة '+(ci+1):'ابدأ الحصة 1 — '+durLabel(m))+'</button>'
+      +'<details class="pl-all"><summary>كل الحصص</summary><div class="pl-grid" aria-label="كل الحصص">'
+      +sessions.map(function(s,i){
+          var cls=(state.doneSessions&&state.doneSessions[m+':'+i])?'done':(i===ci?'current':'');
+          return '<button type="button" class="'+cls+'" data-start="'+i+'" title="'
+            +esc(sessionTopics(s).map(function(t){return t.title;}).join(' · '))+'">الحصة '+(i+1)+'</button>';
+        }).join('')
+      +'</div></details></div>';
+    document.getElementById('sessionHome').innerHTML=home;
+    [].slice.call(document.querySelectorAll('[data-minutes]')).forEach(function(b){
+      b.classList.toggle('active',Number(b.getAttribute('data-minutes'))===m);
+    });
+  }
+  function bridgeText(next){
+    var map={goal:'مزيان، نبداو درس جديد مع بعضنا.',
+      examples:'دابا شوف كيفاش كتخدم هاد القاعدة في أمثلة.',
+      vocab:'دابا نجمعو كلمات الدرس ونحفظوهم مع بعضنا.',
+      exercise:'دابا غادي تجرب نتا بوحدك، وأنا نصحح ليك.',
+      dialogue:'دابا غادي تستعمل هادشي كامل في حوار حقيقي.',
+      break:'ناخدو استراحة قصيرة، ومن بعد نكملو.',
+      video:'دابا غادي تسمع نفس الموضوع بصوت حقيقي في فيديو.',
+      speak:'دابا دورك تهضر بصوت عالٍ وتقارن مع النموذج.',
+      write:'دابا غادي تكتب بنفسك، ومن بعد نقارنو مع الجواب.',
+      summary:'وصلنا للخلاصة، نثبتو اللي تعلمناه اليوم.'};
+    return map[next.key]||'نكملو مع بعضنا للخطوة الجاية.';
+  }
+  function renderPlayer(sessions){
+    var idx=currentSession(sessions),s=sessions[idx];
+    var steps=stepsFor(s,idx,sessions);
+    if(state.step>=steps.length)state.step=steps.length-1;
+    if(state.step<0)state.step=0;
+    var step=steps[state.step];
+    var elapsed=steps.slice(0,state.step).reduce(function(a,x){return a+x.minutes;},0);
+    var pct=Math.round((state.step+1)/steps.length*100);
+    var last=state.step===steps.length-1;
+    document.getElementById('sessionPlayer').innerHTML=
+      '<div class="pl-player"><div class="pl-weekhead"><span class="badge">'
+      +sessionTopics(s)[0].level+'</span><h3>الحصة '+(idx+1)+' — '+durLabel(state.minutes)+'</h3></div>'
+      +'<p class="tiny">'+sessionTopics(s).map(function(t){return esc(t.title);}).join(' · ')+'</p>'
+      +'<p><b>الخطوة '+(state.step+1)+' من '+steps.length+': '+step.title+'</b> ('+step.minutes+' دقيقة) · '
+      +'دازت '+elapsed+' دقيقة من الحصة، وبقات '+(s.minutes-elapsed)+' دقيقة</p>'
+      +'<div class="pl-stepbar"><div style="width:'+pct+'%"></div></div>'
+      +step.body
+      +(last?'':teacher(bridgeText(steps[state.step+1])))
+      +'<div class="pl-nav">'
+      +'<button type="button" class="secondary" data-action="prev"'+(state.step===0?' disabled':'')+'>السابق</button>'
+      +'<button type="button" class="secondary" data-action="close">وقف ورجع من بعد</button>'
+      +(last
+        ?'<button type="button" data-action="complete">ساليت الحصة '+(idx+1)+' ✓</button>'
+        :'<button type="button" data-action="next">التالي ←</button>')
+      +'</div></div>';
+  }
+  function render(){
+    var sessions=buildSessions(state.minutes);
+    var isSessions=state.view==='sessions';
+    document.getElementById('viewSessions').classList.toggle('hidden',!isSessions);
+    document.getElementById('viewCurrent').classList.toggle('hidden',isSessions);
+    document.getElementById('viewBtnCurrent').classList.toggle('active',!isSessions);
+    document.getElementById('viewBtnSessions').classList.toggle('active',isSessions);
+    if(!isSessions)return;
+    renderHome(sessions);
+    document.getElementById('sessionPlayer').classList.toggle('hidden',!state.playing);
+    document.getElementById('sessionHome').classList.toggle('hidden',state.playing);
+    if(state.playing)renderPlayer(sessions);
+  }
+  document.getElementById('viewBtnCurrent').addEventListener('click',function(){state.view='current';save();render();});
+  document.getElementById('viewBtnSessions').addEventListener('click',function(){state.view='sessions';save();render();});
+  [].slice.call(document.querySelectorAll('[data-minutes]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      state.minutes=Number(b.getAttribute('data-minutes'));
+      state.step=0;save();render();
+    });
+  });
+  document.getElementById('viewSessions').addEventListener('click',function(ev){
+    var t=ev.target;
+    var startBtn=t.closest?t.closest('[data-start]'):null;
+    if(startBtn){
+      var sessions=buildSessions(state.minutes);
+      var i=Number(startBtn.getAttribute('data-start'));
+      if(sessions[i].start!==state.curStart)state.step=0;
+      state.curStart=sessions[i].start;state.playing=true;save();render();
+      document.getElementById('sessionPlayer').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    var speakBtn=t.closest?t.closest('[data-speak]'):null;
+    if(speakBtn){
+      try{
+        var voices=window.speechSynthesis?speechSynthesis.getVoices():[];
+        var de=voices.filter(function(v){return v.lang&&v.lang.indexOf('de')===0;})[0];
+        if(de){var u=new SpeechSynthesisUtterance(speakBtn.getAttribute('data-speak'));
+          u.voice=de;u.lang='de-DE';speechSynthesis.speak(u);}
+        else{speakBtn.textContent='—';}
+      }catch(e){}
+      return;
+    }
+    var reveal=t.closest?t.closest('[data-reveal]'):null;
+    if(reveal){
+      var el=document.getElementById(reveal.getAttribute('data-reveal'));
+      if(el)el.classList.toggle('hidden');
+      return;
+    }
+    var opt=t.closest?t.closest('[data-choice]'):null;
+    if(opt){
+      var ok=opt.getAttribute('data-choice')===opt.getAttribute('data-answer');
+      opt.classList.add(ok?'correct':'wrong');
+      var fb=opt.parentNode.querySelector('[data-feedback]');
+      // feedback element follows the option group; find next sibling feedback
+      var n=opt.nextElementSibling;
+      while(n&&!n.hasAttribute('data-feedback'))n=n.nextElementSibling;
+      if(n)n.textContent=(ok?'صحيح ✓ مزيان! ':'ماشي هادي، ما شي مشكل. الجواب الصحيح: '+opt.getAttribute('data-answer')+'. ')
+        +(opt.getAttribute('data-why')||'');
+      return;
+    }
+    var act=t.closest?t.closest('[data-action]'):null;
+    if(!act)return;
+    var sessions2=buildSessions(state.minutes),idx=currentSession(sessions2);
+    var a=act.getAttribute('data-action');
+    if(a==='next'){state.step++;save();render();}
+    else if(a==='prev'){state.step--;save();render();}
+    else if(a==='close'){state.playing=false;save();render();}
+    else if(a==='complete'){
+      state.doneSessions=state.doneSessions||{};state.doneSessions[state.minutes+':'+idx]=true;
+      if(idx+1<sessions2.length){state.curStart=sessions2[idx+1].start;state.step=0;}
+      else{state.playing=false;}
+      save();render();
+      document.getElementById('sessionPlayer').scrollIntoView({behavior:'smooth'});
+    }
+  });
+  render();
+})();
+</script>
+<script src="data/audio-embed-1.js"></script>
+<script src="data/audio-embed-2.js"></script>
+<script src="data/audio-embed-3.js"></script>
+<script src="data/audio-embed-4.js"></script>
+<script src="data/scenario-sessions.js"></script>
+<script>
+/*SCENARIO-PLAYER-JS*/
+(function(){
+  var D=window.DM_SCENARIOS;
+  var KEY='dm-scenario-v1';
+  var state={minutes:120,current:'s1',playing:false,step:{},stepKey:{},done:{},
+             attended:{},passed:{},answers:{},firstTry:{},missed:{},drafts:{},
+             exitScore:{},exitAttempts:{},elapsed:{},noMic:{},skill:{},skillResults:{}};
+  var playStartedAt=null;
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');
+    Object.keys(state).forEach(function(k){if(s[k]!==undefined)state[k]=s[k];});
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function sess(id){return D.sessions.filter(function(x){return x.id===id;})[0];}
+  function durLabel(m){return m===120?'ساعتين':(m===60?'ساعة':m+' دقيقة');}
+  function stepsOf(x){
+    var cur=state.stepKey[x.id];
+    return x.steps.filter(function(st){
+      return st.minutes[state.minutes]>0||st.key===cur;});
+  }
+  function stepIndex(x){
+    var steps=stepsOf(x),key=state.stepKey[x.id];
+    for(var i=0;i<steps.length;i++)if(steps[i].key===key)return i;
+    var idx=Math.min(state.step[x.id]||0,steps.length-1);
+    state.stepKey[x.id]=steps[idx].key;return idx;
+  }
+  function itemsOf(block){return (block.items||[]).filter(function(it){
+    return (it.t||30)<=state.minutes;});}
+  function teacher(t){return '<p class="sc-teacher">'+esc(t)+'</p>';}
+  function speakBtn(de,file){return '<button type="button" class="sc-speakbtn" data-sc-speak="'
+    +esc(de)+'"'+(file?' data-sc-audiofile="'+esc(file)+'"':'')+'>اسمع</button>';}
+  var audioEl=null,audioQueue=[],audioPaused=false;
+  function audioSrc(file){
+    if(window.DM_AUDIO_EMBED&&window.DM_AUDIO_EMBED[file])return window.DM_AUDIO_EMBED[file];
+    return 'assets/audio/scenarios/'+file;
+  }
+  function playFiles(files){
+    stopAudio();audioQueue=files.slice();audioPaused=false;playNext();
+  }
+  function playNext(){
+    if(!audioQueue.length)return;
+    var f=audioQueue.shift();
+    audioEl=new Audio(audioSrc(f));
+    audioEl.onended=function(){playNext();};
+    audioEl.onerror=function(){playNext();};
+    var pr=audioEl.play();if(pr&&pr.catch)pr.catch(function(){});
+  }
+  function stopAudio(){
+    audioQueue=[];audioPaused=false;
+    if(audioEl){try{audioEl.pause();}catch(e){}audioEl=null;}
+    if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
+  }
+  function togglePauseAudio(){
+    if(!audioEl)return;
+    if(audioEl.paused){audioEl.play();audioPaused=false;}
+    else{audioEl.pause();audioPaused=true;}
+  }
+  function findItem(id){
+    for(var i=0;i<D.sessions.length;i++){
+      var steps=D.sessions[i].steps;
+      for(var j=0;j<steps.length;j++){
+        var blocks=steps[j].blocks;
+        for(var k=0;k<blocks.length;k++){
+          var items=blocks[k].items||[];
+          for(var q=0;q<items.length;q++){
+            if(items[q].id===id)return items[q];
+            if(items[q].retry&&items[q].retry.id===id)return items[q].retry;
+          }
+        }
+      }
+    }
+    return null;
+  }
+  function exerciseHtml(it){
+    var h='<div class="sc-ex" data-ex="'+esc(it.id)+'"><p><b>'+esc(it.prompt)+'</b></p>';
+    if(it.type==='mcq'){
+      h+=it.options.map(function(o){
+        return '<button type="button" class="sc-opt" data-sc-choice="'+esc(it.id)
+          +'" data-value="'+esc(o)+'"><span class="pl-de">'+esc(o)+'</span></button>';
+      }).join('');
+    }else if(it.type==='listenfill'){
+      h+='<div class="sc-audiobar"><button type="button" data-sc-playone="'+esc(it.audioFile||'')
+        +'" data-sc-speak="'+esc(it.audioText||'')+'">اسمع الرقم/الساعة</button></div>'
+        +'<div class="sc-fill"><input dir="ltr" data-sc-fill="'+esc(it.id)
+        +'" placeholder="اكتب اللي سمعتي" autocomplete="off">'
+        +'<button type="button" data-sc-checkfill="'+esc(it.id)+'">صحح</button></div>';
+    }else if(it.type==='fill'){
+      h+='<div class="sc-fill"><input dir="ltr" data-sc-fill="'+esc(it.id)
+        +'" placeholder="اكتب بالألمانية" autocomplete="off">'
+        +'<button type="button" data-sc-checkfill="'+esc(it.id)+'">صحح</button></div>';
+    }else if(it.type==='say'){
+      h+='<div class="sc-line"><span class="pl-de">'+esc(it.answer)+'</span>'+speakBtn(it.answer,it.audioFile)+'</div>'
+        +'<button type="button" class="sc-opt" data-sc-said="'+esc(it.id)+'">قلتها بصوت عالي ✓</button>';
+    }else if(it.type==='write'){
+      h+='<textarea class="sc-write" dir="ltr" data-sc-draft="'+esc(it.id)
+        +'" placeholder="Schreib hier auf Deutsch …">'+esc(state.drafts[it.id]||'')+'</textarea>'
+        +'<button type="button" class="sc-opt" data-sc-reveal="model-'+esc(it.id)+'">شوف الجواب النموذجي وقارن</button>'
+        +'<div class="sc-feedback hidden" id="model-'+esc(it.id)+'"><p class="pl-de">'
+        +esc(it.answer)+'</p>'
+        +((it.variants||[]).length?'<p>صيغ صحيحة أخرى مقبولة:</p>'
+          +it.variants.map(function(v){return '<p class="pl-de">'+esc(v)+'</p>';}).join(''):'')
+        +'<p>معيار التصحيح الذاتي: '+esc((it.criteria||[]).join(' · '))+'</p></div>';
+    }
+    h+='<p class="sc-feedback hidden" data-sc-feedback="'+esc(it.id)+'"></p>'
+      +'<div data-sc-retryslot="'+esc(it.id)+'"></div></div>';
+    return h;
+  }
+  function blockHtml(b,session,step){
+    if(b.type==='teacher')return teacher(b.text);
+    if(b.type==='lines'){
+      return b.lines.map(function(l){
+        return '<div class="sc-line"><span><span class="pl-de">'+esc(l[0])+'</span><br>'
+          +esc(l[1]||'')+'</span>'+speakBtn(l[0],l[2])+'</div>';
+      }).join('');
+    }
+    if(b.type==='table'){
+      return '<table class="sc-table">'+b.rows.map(function(r){
+        return '<tr><td class="pl-de">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td>'
+          +'<td>'+speakBtn(r[0],r[2])+'</td></tr>';
+      }).join('')+'</table>';
+    }
+    if(b.type==='dialogue'){
+      var files=b.lines.map(function(l){return l[3]||'';}).filter(Boolean);
+      var h='<div class="sc-dialogue"'+(b.deferTranscript?' data-deferred="1"':'')+'><div class="sc-audiobar">'
+        +'<button type="button" data-sc-playall="'+esc(files.join(','))+'">تشغيل الحوار كاملاً</button>'
+        +'<button type="button" class="secondary" data-sc-pauseaudio>توقف / كمل</button>'
+        +'<button type="button" class="secondary" data-sc-playall="'+esc(files.join(','))+'">إعادة</button></div>';
+      h+=b.lines.map(function(l,i){
+        return '<div class="sc-line"><span class="sc-who">المتحدث '+(i%2+1)+'</span>'
+          +'<span class="sc-transcript hidden"><span class="sc-who">'+esc(l[0])+'</span> '
+          +'<span class="pl-de">'+esc(l[1])+'</span>'
+          +(l[2]?'<br>'+esc(l[2]):'')+'</span>'
+          +'<span class="sc-perline hidden">'+speakBtn(l[1],l[3])+'</span></div>';
+      }).join('');
+      if(!b.deferTranscript)
+        h+='<button type="button" class="sc-opt" data-sc-transcript>شوف النص من بعد ما تجاوب على الأسئلة</button>';
+      h+='<p class="tiny">الصوت ملفات MP3 ألمانية بصوتين مختلفين، خدامة بلا أصوات الجهاز.</p></div>';
+      return h;
+    }
+    if(b.type==='transcriptReveal'){
+      return '<button type="button" class="sc-opt" data-sc-transcript-deferred>'
+        +'ساليت الكتابة، شوف نص الحوار الثاني</button>';
+    }
+    if(b.type==='exercises')return itemsOf(b).map(exerciseHtml).join('');
+    if(b.type==='roleplay'){
+      return b.turns.map(function(t){
+        if(t[0]==='نتا')return '<div class="sc-line"><span class="sc-who">نتا</span><span>'+esc(t[1])+'</span></div>';
+        return '<div class="sc-line"><span class="sc-who">'+esc(t[0])+'</span><span class="pl-de">'
+          +esc(t[1])+'</span>'+speakBtn(t[1],t[2])+'</div>';
+      }).join('');
+    }
+    if(b.type==='record'){
+      var nomic=state.noMic[session.id];
+      return teacher(b.prompt)
+        +'<p><button type="button" class="sc-recbtn" data-sc-record>سجل صوتك</button> '
+        +'<button type="button" class="sc-recbtn hidden" data-sc-stop>وقف التسجيل</button> '
+        +'<button type="button" class="sc-recbtn" data-sc-nomic>بلا ميكروفون: غادي نهضر بصوت عالي</button></p>'
+        +'<audio controls class="hidden" data-sc-audio style="width:100%"></audio>'
+        +'<p class="tiny" data-sc-recnote>'
+        +(nomic?'وضع بلا ميكروفون مفعل: هضر بصوت عالي وقارن مع النموذج من بعد. هادا تدريب ذاتي مشروع، وما كيقفل عليك حتى تعلم.'
+               :'تصحيح ذاتي: سجل، سمع راسك، وقارن مع النموذج من بعد. ما كاين لا أستاذ لا AI كيسمعك ولا كيقيمك هنا.')
+        +'</p>'
+        +'<button type="button" class="sc-opt" data-sc-reveal="rec-model-'+session.id+'-'+esc(step.key)+'">شوف النموذج من بعد ما تجرب</button>'
+        +'<div class="sc-feedback hidden" id="rec-model-'+session.id+'-'+esc(step.key)+'">'
+        +'<div class="sc-line"><span class="pl-de">'+esc(b.model)+'</span>'+speakBtn(b.model,b.audioFile)+'</div></div>';
+    }
+    if(b.type==='map'){
+      return '<div class="sc-mapbox"><pre>'+esc((b.lines||[]).join('\n'))+'</pre></div>';
+    }
+    if(b.type==='card'){
+      return '<div class="sc-cardbox">'+b.lines.map(function(l){
+        return '<div class="pl-de">'+esc(l)+'</div>';}).join('')+'</div>';
+    }
+    if(b.type==='form'){
+      return '<h4>'+esc(b.title)+'</h4>'+b.fields.map(function(f){
+        var id=session.id+'-form-'+f;
+        return '<label class="sc-field">'+esc(f)+'<input dir="ltr" data-sc-draft="'+esc(id)
+          +'" value="'+esc(state.drafts[id]||'')+'"></label>';
+      }).join('')
+      +'<button type="button" class="sc-opt" data-sc-reveal="form-model-'+session.id+'">شوف مثال وقارن</button>'
+      +'<div class="sc-feedback hidden" id="form-model-'+session.id+'"><p class="pl-de">'
+      +esc(b.model)+'</p><p>معيار التصحيح الذاتي: '+esc(b.criteria.join(' · '))+'</p></div>';
+    }
+    return '';
+  }
+  function missedHtml(session){
+    var ids=Object.keys(state.missed).filter(function(id){
+      return state.missed[id]!==session.id;});
+    if(!ids.length)return '';
+    var items=ids.map(function(id){var it=findItem(id);
+      return it&&it.retry?it.retry:it;}).filter(function(it){
+      return it&&(it.type==='mcq'||it.type==='fill');});
+    if(!items.length)return '';
+    return teacher('قبل الجديد: هادو أخطاء من حصص فاتو. عاود جربهم دابا بوحدك:')
+      +items.map(exerciseHtml).join('');
+  }
+  function skillState(x){
+    var st=(state.skill&&state.skill[x.id])||{};
+    function norm(v){return v===true?{checked:true,criteria:{}}:(v||{checked:false,criteria:{}});}
+    return {speak:norm(st.speak),write:norm(st.write)};
+  }
+  function skillDone(x,kind){
+    var crit=(x.skillCriteria&&x.skillCriteria[kind])||[];
+    var st=skillState(x)[kind];
+    if(st.checked===true&&!crit.length)return true;
+    return crit.length>0&&crit.every(function(c,i){return st.criteria&&st.criteria[i];});
+  }
+  /*PASS-LOGIC-START*/
+  function parseScore(v){if(!v)return 0;var n=parseInt(String(v).split('/')[0],10);return isNaN(n)?0:n;}
+  function evaluateUnitPass(x,generalLatest,skillRes,productionDone){
+    var mins=x.passMinimums||null;
+    if(!mins)return generalLatest>=4;
+    if(generalLatest<mins.general)return false;
+    if(mins.listening&&parseScore(skillRes.listening&&skillRes.listening.latest)<mins.listening)return false;
+    if(mins.reading&&parseScore(skillRes.reading&&skillRes.reading.latest)<mins.reading)return false;
+    if(mins.production&&!productionDone)return false;
+    return true;
+  }
+  /*PASS-LOGIC-END*/
+  function computeSkillResults(x){
+    var exitStep=x.steps[x.steps.length-1];
+    function score(items){
+      if(!items.length)return null;
+      var first=items.filter(function(it){return state.firstTry[it.id]===true;}).length;
+      var latest=items.filter(function(it){
+        return state.answers[it.id]===true||state.answers[it.id+'-retry']===true;}).length;
+      return {first:first+'/'+items.length,latest:latest+'/'+items.length,
+              ids:items.map(function(it){return it.id;})};
+    }
+    var general=[],listening=[],reading=[];
+    exitStep.blocks.forEach(function(b){(b.items||[]).forEach(function(it){
+      if(it.type!=='mcq'&&it.type!=='fill'&&it.type!=='listenfill')return;
+      if(it.skill==='listening')listening.push(it);
+      else if(it.skill==='reading')reading.push(it);
+      else general.push(it);});});
+    var res={general:score(general),listening:score(listening),reading:score(reading),
+      writing:{type:'تقييم ذاتي',done:skillDone(x,'write'),
+               criteria:(x.skillCriteria&&x.skillCriteria.write)||[]},
+      speaking:{type:'تقييم ذاتي',done:skillDone(x,'speak'),
+                noMic:!!state.noMic[x.id],
+                note:state.noMic[x.id]?'بدون مايك — تقييم ذاتي، التسجيل ما تراجعش'
+                                       :'تقييم ذاتي بالتسجيل وإعادة الاستماع، ما تراجعش من أستاذ ولا AI',
+                criteria:(x.skillCriteria&&x.skillCriteria.speak)||[]},
+      attended:!!state.attended[x.id],
+      passMinimums:x.passMinimums||null};
+    state.skillResults[x.id]=res;
+    return res;
+  }
+  function renderHome(){
+    var next=D.sessions.filter(function(x){return !state.passed[x.id];})[0]||D.sessions[0];
+    var cur=sess(state.current)||next;
+    var started=(state.step[cur.id]||0)>0;
+    var h='<div class="sc-times" role="group" aria-label="الوقت اليومي">'
+      +[30,60,90,120].map(function(m){
+        return '<button type="button" data-sc-minutes="'+m+'"'
+          +(m===state.minutes?' class="active"':'')+'>'+durLabel(m)+'</button>';
+      }).join('')+'</div>'
+      +'<button type="button" class="pl-bigbtn" data-sc-start="'+cur.id+'">'
+      +(started?'كمل الحصة '+cur.n:'ابدأ الحصة '+cur.n+' — '+durLabel(state.minutes))
+      +'</button>'
+      +'<div class="sc-cards">'+D.sessions.map(function(x){
+        var st=state.passed[x.id]?'اجتزت اختبار الخروج ✓'
+          :(state.attended[x.id]?'حضرت الحصة، اختبار الخروج باقي':'');
+        return '<button type="button" class="sc-card'+(state.passed[x.id]?' done':'')
+          +'" data-sc-start="'+x.id+'"><span>الحصة '+x.n+': '+esc(x.title)
+          +(st?'<br><span class="sc-state">'+st
+            +(state.exitScore[x.id]?' · اختبار خروج عام '+esc(state.exitScore[x.id]):'')
+            +((state.skillResults&&state.skillResults[x.id]&&state.skillResults[x.id].listening)?' · سماع '+esc(state.skillResults[x.id].listening.latest)+' · قراءة '+esc(state.skillResults[x.id].reading.latest)+' · كتابة/هضرة: تقييم ذاتي':'')+'</span>':'')
+          +'</span><span>'+durLabel(state.minutes)+'</span></button>';
+      }).join('')+'</div>'
+      +'<p class="sc-version">إصدار '+esc(D.version)+'</p>'
+      +'<details class="sc-map"><summary>خريطة الحصص واختبارات الخروج</summary>'
+      +D.unitMap.map(function(u){
+        return '<p><b>الحصة '+u.n+': '+esc(u.title)+'</b> — '+esc(u.can)+'</p>';
+      }).join('')
+      +D.sessions.map(function(x){
+        var sg=x.skillGoals||{};
+        return '<p><b>أهداف الاختبار المهاري — الحصة '+x.n+':</b> '
+          +Object.keys(sg).map(function(k){return k+': '+esc(sg[k]);}).join(' · ')+'</p>'
+          +'<p><b>اختبار خروج الحصة '+x.n+':</b> '+esc(x.exit.can.join(' · '))
+          +'<br>النجاح: '+esc(x.exit.pass)+'</p>';
+      }).join('')
+      +(D.specs58||[]).map(function(u){
+        return '<p><b>الحصة '+u.n+': '+esc(u.title)+'</b> (مواصفات، باقي ما تبناتش) — '+esc(u.spec)+'</p>';
+      }).join('')
+      +'<h4>خريطة 0 ← A1 ← A2</h4>'
+      +'<h4>خريطة تغطية A1/A2</h4>'
+      +(D.coverage||[]).map(function(c){
+        return '<p><b>'+esc(c.level)+'</b> · مبني: حصص '+esc(c.built)
+          +' · باقي: حصص '+esc(c.remaining)+'<br>'+esc(c.note)
+          +'<br>'+esc(c.mixedTest)+'</p>';}).join('')
+      +(D.fullMap||[]).map(function(u){
+        return '<p><b>'+esc(u.level)+' · '+esc(u.unit)+'</b><br>'+esc(u.sessions)
+          +'<br>القدرات: '+esc(u.can)+'</p>';
+      }).join('')+'</details>';
+    document.getElementById('scenarioHome').innerHTML=h;
+  }
+  function renderPlayer(){
+    var x=sess(state.current),steps=stepsOf(x);
+    var idx=stepIndex(x);
+    state.step[x.id]=idx;
+    var step=steps[idx];
+    var proposed=step.minutes[state.minutes];
+    var realMin=Math.floor((state.elapsed[x.id]||0)/60);
+    var last=idx===steps.length-1;
+    var body=step.blocks.filter(function(b){return !b.minMinutes||state.minutes>=b.minMinutes;}).map(function(b){return blockHtml(b,x,step);}).join('');
+    if(step.key==='warmup')body=missedHtml(x)+body;
+    if(step.key==='exit'){
+      body+=teacher('معيار النجاح: '+x.exit.pass)
+        +((x.unitExam)
+          ? '<p><b>اختبار خروج عام</b> كيتحسب من 5 أسئلة عامة. '
+            +'<b>نتيجة السماع</b> و<b>نتيجة القراءة</b> كل وحدة بوحدها من مهام جديدة خاصة بها. '
+            +'<b>الكتابة والهضرة: تقييم ذاتي</b> بالمعايير خطوة بخطوة، ماشي نقطة من الاختيار من متعدد.</p>'
+            +['speak','write'].map(function(kind){
+              var crit=(x.skillCriteria&&x.skillCriteria[kind])||[];
+              var st=skillState(x)[kind];
+              return '<p><b>'+(kind==='speak'?'الهضرة — تقييم ذاتي':'الكتابة — تقييم ذاتي')+'</b>'
+                +(kind==='speak'&&state.noMic[x.id]?' (بدون مايك: التسجيل ما تراجعش)':'')+'</p>'
+                +crit.map(function(c,i){
+                  return '<label style="display:block;margin:6px 0"><input type="checkbox" data-sc-skillcrit="'+kind+':'+i+'"'
+                    +((st.criteria&&st.criteria[i])?' checked':'')+'> '+esc(c)+'</label>';}).join('');
+            }).join('')
+          : '')
+        +'<p><button type="button" class="sc-check" data-sc-exit>احسب نتيجة اختبار الخروج</button></p>'
+        +'<p class="sc-feedback hidden" data-sc-exitresult></p>';
+    }
+    document.getElementById('scenarioPlayer').innerHTML=
+      '<div class="sc-player"><h3>الحصة '+x.n+': '+esc(x.title)+' — '+durLabel(state.minutes)+'</h3>'
+      +'<p>'+esc(x.situation)+'</p>'
+      +'<p><b>هدف الحصة:</b> '+esc(x.goals.join(' · '))+'</p>'
+      +'<p><b>'+esc(step.title)+'</b> · الخطوة '+(idx+1)+' من '+steps.length
+      +' · توزيع وقت مقترح: '+proposed+' دقيقة من '+state.minutes
+      +' · الوقت الحقيقي اللي دوزتي في الحصة: '+realMin+' دقيقة</p>'
+      +'<p class="sc-state">'
+      +(state.passed[x.id]?'اجتزت اختبار الخروج ✓':(state.attended[x.id]?'حضرت الحصة، اختبار الخروج باقي ما تجتازش':''))
+      +'</p>'
+      +'<div class="sc-bar"><div style="width:'+Math.round((idx+1)/steps.length*100)+'%"></div></div>'
+      +body
+      +'<div class="sc-nav">'
+      +'<button type="button" class="secondary" data-sc-nav="prev"'+(idx===0?' disabled':'')+'>السابق</button>'
+      +'<button type="button" class="secondary" data-sc-nav="close">وقف ورجع من بعد</button>'
+      +(last?'<button type="button" data-sc-nav="complete">ساليت حضور الحصة '+x.n+'</button>'
+            :'<button type="button" data-sc-nav="next">التالي ←</button>')
+      +'</div></div>';
+  }
+  function render(){
+    document.getElementById('scenarioHome').classList.toggle('hidden',state.playing);
+    document.getElementById('scenarioPlayer').classList.toggle('hidden',!state.playing);
+    if(state.playing)renderPlayer();else renderHome();
+  }
+  function feedback(id,ok,it){
+    var el=document.querySelector('[data-sc-feedback="'+id+'"]');
+    var isRetry=id.indexOf('-retry')>0;
+    if(el){el.classList.remove('hidden');
+      el.textContent=(ok?'صحيح ✓ مزيان! ':'ماشي هادي، ما شي مشكل. الجواب الصحيح: '+it.answer+'. ')
+        +(it.why||'');}
+    if(!isRetry){
+      if(state.firstTry[id]===undefined)state.firstTry[id]=ok;
+      state.answers[id]=state.firstTry[id];
+      if(!state.firstTry[id])state.missed[id]=state.current;
+      if(!ok&&it.retry){
+        var slot=document.querySelector('[data-sc-retryslot="'+id+'"]');
+        if(slot&&!slot.innerHTML){
+          slot.innerHTML=teacher('محاولة جديدة بمعلومات مختلفة، جرب بوحدك:')
+            +exerciseHtml(it.retry);
+        }
+      }
+      if(!ok&&it.retry){/* retry slot already added above */}
+    }else{
+      state.answers[id]=ok;
+      var base=id.replace(/-retry$/,'');
+      if(ok&&state.firstTry[base]===false){
+        state.answers[base]=true;
+        if(state.missed[base])delete state.missed[base];
+      }
+    }
+    save();
+  }
+  var recorder=null,stream=null,recGen=0;
+  function releaseMic(){
+    recGen++;
+    if(recorder&&recorder.state&&recorder.state!=='inactive'){
+      try{recorder.stop();}catch(e){}
+    }
+    recorder=null;
+    if(stream){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});stream=null;}
+  }
+  window.addEventListener('pagehide',releaseMic);
+  window.addEventListener('beforeunload',releaseMic);
+  document.addEventListener('click',function(ev){
+    var t=ev.target;
+    if(t&&(t.id==='viewBtnCurrent'||t.id==='viewBtnSessions')){releaseMic();stopAudio();}
+  },true);
+  setInterval(function(){
+    if(state.playing&&playStartedAt){
+      var now=Date.now(),delta=Math.round((now-playStartedAt)/1000);
+      if(delta>0){state.elapsed[state.current]=(state.elapsed[state.current]||0)+delta;
+        playStartedAt=now;save();}
+    }
+  },5000);
+  document.getElementById('viewSessions').addEventListener('click',function(ev){
+    var t=ev.target;
+    function closest(sel){return t.closest?t.closest(sel):null;}
+    var minBtn=closest('[data-sc-minutes]');
+    if(minBtn){releaseMic();stopAudio();
+      state.minutes=Number(minBtn.getAttribute('data-sc-minutes'));save();render();return;}
+    var startBtn=closest('[data-sc-start]');
+    if(startBtn){releaseMic();stopAudio();
+      state.current=startBtn.getAttribute('data-sc-start');state.playing=true;
+      playStartedAt=Date.now();save();render();
+      document.getElementById('scenarioPlayer').scrollIntoView({behavior:'smooth'});return;}
+    var playAll=closest('[data-sc-playall]');
+    if(playAll){playFiles(playAll.getAttribute('data-sc-playall').split(',').filter(Boolean));return;}
+    var pauseBtn=closest('[data-sc-pauseaudio]');
+    if(pauseBtn){togglePauseAudio();return;}
+    var speak=closest('[data-sc-speak]');
+    if(speak){
+      var file=speak.getAttribute('data-sc-audiofile')||speak.getAttribute('data-sc-playone');
+      if(file){playFiles([file]);return;}
+      try{
+        var voices=window.speechSynthesis?speechSynthesis.getVoices():[];
+        var de=voices.filter(function(v){return v.lang&&v.lang.indexOf('de')===0;})[0];
+        if(de){var u=new SpeechSynthesisUtterance(speak.getAttribute('data-sc-speak'));
+          u.voice=de;u.lang='de-DE';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);}
+        else speak.textContent='الصوت ما متوفرش هنا';
+      }catch(e){speak.textContent='الصوت ما خدامش هنا';}
+      return;
+    }
+    var choice=closest('[data-sc-choice]');
+    if(choice){
+      var it=findItem(choice.getAttribute('data-sc-choice'));
+      var ok=choice.getAttribute('data-value')===it.answer;
+      choice.classList.add(ok?'correct':'wrong');
+      feedback(it.id,ok,it);return;
+    }
+    var check=closest('[data-sc-checkfill]');
+    if(check){
+      var it2=findItem(check.getAttribute('data-sc-checkfill'));
+      var input=document.querySelector('[data-sc-fill="'+it2.id+'"]');
+      var val=(input.value||'').trim().toLowerCase().replace(/[.!?]+$/,'');
+      var ok2=it2.accept.some(function(a){return a.toLowerCase()===val;});
+      input.style.borderColor=ok2?'#0e806d':'#c0392b';
+      feedback(it2.id,ok2,it2);return;
+    }
+    var said=closest('[data-sc-said]');
+    if(said){var it3=findItem(said.getAttribute('data-sc-said'));
+      state.answers[it3.id]=true;
+      if(state.firstTry[it3.id]===undefined)state.firstTry[it3.id]=true;
+      save();
+      var fb=document.querySelector('[data-sc-feedback="'+it3.id+'"]');
+      if(fb){fb.classList.remove('hidden');fb.textContent='مزيان ✓ '+(it3.why||'');}
+      return;}
+    var reveal=closest('[data-sc-reveal]');
+    if(reveal){var el=document.getElementById(reveal.getAttribute('data-sc-reveal'));
+      if(el)el.classList.toggle('hidden');return;}
+    var transcript=closest('[data-sc-transcript]');
+    if(transcript){
+      var dlg=transcript.closest('.sc-dialogue');
+      var ids=[],node=dlg?dlg.nextElementSibling:null;
+      while(node&&!(node.classList&&node.classList.contains('sc-dialogue'))){
+        node.querySelectorAll('[data-sc-choice],[data-sc-checkfill]').forEach(function(el){
+          ids.push(el.getAttribute('data-sc-choice')||el.getAttribute('data-sc-checkfill'));});
+        node=node.nextElementSibling;
+      }
+      ids=ids.filter(function(v,i){return ids.indexOf(v)===i;});
+      var answered=ids.every(function(id){return state.answers[id]!==undefined;});
+      if(!answered){transcript.textContent='جاوب على الأسئلة أولاً، من بعد شوف النص';return;}
+      if(dlg)dlg.querySelectorAll('.sc-transcript,.sc-perline').forEach(function(e){e.classList.remove('hidden');});
+      transcript.classList.add('hidden');return;
+    }
+    var transcriptDef=closest('[data-sc-transcript-deferred]');
+    if(transcriptDef){
+      var wrote=false;
+      document.querySelectorAll('[data-sc-draft]').forEach(function(el){
+        if(el.value&&el.value.trim())wrote=true;});
+      if(!wrote){transcriptDef.textContent='كتب جملك القصيرة أولاً، من بعد شوف النص';return;}
+      document.querySelectorAll('.sc-dialogue[data-deferred="1"] .sc-transcript,'
+        +'.sc-dialogue[data-deferred="1"] .sc-perline').forEach(function(e){e.classList.remove('hidden');});
+      transcriptDef.classList.add('hidden');return;
+    }
+    var nomicBtn=closest('[data-sc-nomic]');
+    if(nomicBtn){releaseMic();state.noMic[state.current]=true;save();render();return;}
+    var rec=closest('[data-sc-record]');
+    if(rec){
+      var note=document.querySelector('[data-sc-recnote]');
+      if(!navigator.mediaDevices||!window.MediaRecorder){
+        state.noMic[state.current]=true;save();
+        note.textContent='التسجيل ما متوفرش في هاد المتصفح. وضع بلا ميكروفون: هضر بصوت عالي وقارن مع النموذج من بعد. تدريب ذاتي، والتعلم ما مقفولش.';
+        return;
+      }
+      var gen=++recGen;
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+        if(gen!==recGen||!state.playing){
+          st.getTracks().forEach(function(t){try{t.stop();}catch(e){}});return;
+        }
+        stream=st;var myChunks=[];
+        try{recorder=new MediaRecorder(st);}
+        catch(e){releaseMic();
+          note.textContent='التسجيل ما بداش. وضع بلا ميكروفون: هضر بصوت عالي وقارن مع النموذج.';
+          return;}
+        var myRecorder=recorder,myStream=st,myGen=gen;
+        recorder.ondataavailable=function(e){if(e.data.size)myChunks.push(e.data);};
+        recorder.onerror=function(){
+          if(myGen!==recGen){try{myStream.getTracks().forEach(function(t){t.stop();});}catch(e){}return;}
+          releaseMic();
+          var n=document.querySelector('[data-sc-recnote]');
+          if(n)n.textContent='وقع مشكل في التسجيل وتحرر الميكروفون. عاود سجل، ولا خدم بوضع بلا ميكروفون.';
+        };
+        recorder.onstop=function(){
+          var myType=myRecorder.mimeType||'audio/webm';
+          if(myGen!==recGen){try{myStream.getTracks().forEach(function(t){t.stop();});}catch(e){}return;}
+          try{myStream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+          if(recorder===myRecorder)recorder=null;
+          if(stream===myStream)stream=null;
+          var audio=document.querySelector('[data-sc-audio]');
+          var note2=document.querySelector('[data-sc-recnote]');
+          if(audio&&myChunks.length){
+            audio.src=URL.createObjectURL(new Blob(myChunks,{type:myType}));
+            audio.classList.remove('hidden');
+          }
+          if(note2)note2.textContent='سمع راسك وقارن مع النموذج. تصحيح ذاتي: ما كاين لا أستاذ لا AI كيقيمك هنا.';
+          var recB=document.querySelector('[data-sc-record]');
+          if(recB){recB.classList.remove('hidden');recB.textContent='عاود سجل';}
+          var stopB2=document.querySelector('[data-sc-stop]');
+          if(stopB2)stopB2.classList.add('hidden');
+        };
+        recorder.start();rec.classList.add('hidden');
+        var stopB=document.querySelector('[data-sc-stop]');
+        if(stopB)stopB.classList.remove('hidden');
+        note.textContent='كنسجل… هضر دابا، ومن بعد ضغط وقف التسجيل.';
+      }).catch(function(){
+        if(gen!==recGen)return;
+        state.noMic[state.current]=true;save();
+        note.textContent='الميكروفون ما مسموحش ولا ما متوفرش. وضع بلا ميكروفون مفعل: هضر بصوت عالي وقارن مع النموذج من بعد. التعلم ما مقفولش.';
+      });
+      return;
+    }
+    var stop=closest('[data-sc-stop]');
+    if(stop){if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){releaseMic();}}stop.classList.add('hidden');return;}
+    var skillBtn=closest('[data-sc-skillcheck]');
+    if(skillBtn){var sid=state.current;state.skill[sid]=state.skill[sid]||{};
+      state.skill[sid][skillBtn.getAttribute('data-sc-skillcheck')]={checked:true,criteria:{}};save();render();return;}
+    var exitBtn=closest('[data-sc-exit]');
+    if(exitBtn){
+      var x2=sess(state.current),steps2=stepsOf(x2),step2=steps2[stepIndex(x2)];
+      var scored=[];
+      step2.blocks.forEach(function(b){itemsOf(b).forEach(function(it){
+        if((it.type==='mcq'||it.type==='fill'||it.type==='listenfill')&&!it.skill)scored.push(it);});});
+      var first=scored.filter(function(it){return state.firstTry[it.id]===true;}).length;
+      var latest=scored.filter(function(it){
+        return state.answers[it.id]===true||state.answers[it.id+'-retry']===true;}).length;
+      var att=state.exitAttempts[x2.id]||{};
+      if(att.first===undefined)att.first=first+'/'+scored.length;
+      att.latest=latest+'/'+scored.length;
+      if(latest>first)att.improved=att.latest;
+      state.exitAttempts[x2.id]=att;
+      state.exitScore[x2.id]=att.latest;
+      var productionDone=skillDone(x2,'speak')&&skillDone(x2,'write');
+      var skillRes=computeSkillResults(x2);
+      var passOk=x2.unitExam?evaluateUnitPass(x2,latest,skillRes,productionDone)
+                            :latest>=4;
+      if(passOk)state.passed[x2.id]=true; else delete state.passed[x2.id];
+      skillRes.passed=!!state.passed[x2.id];
+      skillRes.generalLatest=latest;
+      save();
+      var result=document.querySelector('[data-sc-exitresult]');
+      result.classList.remove('hidden');
+      result.textContent='المحاولة الأولى: '+att.first+' · آخر محاولة: '+att.latest+'. '
+        +(x2.unitExam?' اختبار خروج عام: '+att.latest
+            +' · نتيجة السماع: '+(skillRes.listening?skillRes.listening.latest:'—')
+            +' · نتيجة القراءة: '+(skillRes.reading?skillRes.reading.latest:'—')
+            +' · الحد الأدنى: عام '+(x2.passMinimums?x2.passMinimums.general:'4')+'، سماع '+(x2.passMinimums?x2.passMinimums.listening:'-')+'، قراءة '+(x2.passMinimums?x2.passMinimums.reading:'-')
+            +' · الهضرة: تقييم ذاتي '+(skillRes.speaking.done?'✓':'باقي')+(skillRes.speaking.noMic?' (بدون مايك، التسجيل ما تراجعش)':'')
+            +' · الكتابة: تقييم ذاتي '+(skillRes.writing.done?'✓':'باقي')+'.':'')
+        +(state.passed[x2.id]?' مزيان، اجتزت اختبار الوحدة ✓'
+          :' باقي ما تجتازش: راجع الأخطاء وعاود المحاولة. حضور الحصة بوحدو ما كيعنيش الاجتياز.');
+      return;
+    }
+    var nav=closest('[data-sc-nav]');
+    if(nav){
+      releaseMic();stopAudio();
+      var x3=sess(state.current),steps3=stepsOf(x3),idx3=stepIndex(x3);
+      var a=nav.getAttribute('data-sc-nav');
+      if(a==='next'&&idx3<steps3.length-1){idx3++;}
+      else if(a==='prev'&&idx3>0){idx3--;}
+      else if(a==='close'){state.playing=false;playStartedAt=null;}
+      else if(a==='complete'){
+        state.attended[x3.id]=true;
+        computeSkillResults(x3);
+        var nxt=D.sessions.filter(function(y){return !state.passed[y.id]&&y.id!==x3.id;})[0];
+        if(nxt){state.current=nxt.id;}
+        state.playing=false;playStartedAt=null;
+      }
+      if(a==='next'||a==='prev'){
+        state.step[x3.id]=idx3;state.stepKey[x3.id]=steps3[idx3].key;
+      }
+      save();render();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  });
+  document.getElementById('viewSessions').addEventListener('change',function(ev){
+    var t=ev.target;
+    if(t.hasAttribute&&t.hasAttribute('data-sc-skillcrit')){
+      var parts=t.getAttribute('data-sc-skillcrit').split(':');
+      var sid2=state.current;state.skill[sid2]=state.skill[sid2]||{};
+      var cur=state.skill[sid2][parts[0]];
+      if(!cur||cur===true)cur={checked:false,criteria:{}};
+      cur.criteria=cur.criteria||{};cur.criteria[parts[1]]=!!t.checked;
+      cur.checked=Object.keys(cur.criteria).every(function(k){return cur.criteria[k];});
+      state.skill[sid2][parts[0]]=cur;
+      var xx=sess(sid2);
+      if(xx){var sr=computeSkillResults(xx);
+        var att2=state.exitAttempts[sid2];
+        if(xx.unitExam&&att2&&att2.latest){
+          var gl=parseScore(att2.latest);
+          if(evaluateUnitPass(xx,gl,sr,skillDone(xx,'speak')&&skillDone(xx,'write')))
+            state.passed[sid2]=true;
+        }}
+      save();return;
+    }
+  });
+  document.getElementById('viewSessions').addEventListener('input',function(ev){
+    var t=ev.target;
+    if(t.hasAttribute&&t.hasAttribute('data-sc-draft')){
+      state.drafts[t.getAttribute('data-sc-draft')]=t.value;save();
+    }
+  });
+  render();
+})();
+</script>
+</body></html>
