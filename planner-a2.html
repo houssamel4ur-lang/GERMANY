@@ -74,6 +74,17 @@
 .sc-bar{height:10px;background:#e3efe9;border-radius:99px;overflow:hidden;margin:10px 0}
 .sc-bar>div{height:100%;background:var(--teal,#0e806d)}
 .sc-map{text-align:right;max-width:680px;margin:18px auto;line-height:2}
+.sc-audiobar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sc-audiobar button{min-height:52px;padding:10px 18px;border-radius:10px;border:0;background:var(--teal,#0e806d);color:#fff;font-weight:800;cursor:pointer}
+.sc-audiobar button.secondary{background:#e3efe9;color:var(--ink,#15363d)}
+.sc-mapbox{background:#fbf7ea;border:1px solid #eadfba;border-radius:12px;padding:14px;overflow-x:auto}
+.sc-mapbox pre{font-family:monospace;line-height:1.7;direction:ltr;text-align:left}
+.sc-version{text-align:center;color:#5b7a6e;font-size:13px;margin:8px 0}
+.sc-storage-warn{background:#fde8e8;border:2px solid #c0392b;border-radius:12px;padding:14px;margin:12px auto;max-width:680px;text-align:right;line-height:2;font-size:16px}
+.sc-progress-tools{max-width:680px;margin:14px auto;text-align:right;line-height:2}
+.sc-progress-tools textarea{width:100%;min-height:80px;border:1px solid #cfe0d8;border-radius:10px;padding:10px;font-size:13px;direction:ltr;text-align:left}
+.sc-progress-tools button{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--teal,#0e806d);background:#eaf6f0;font-weight:700;cursor:pointer;margin:4px}
+.sc-state{font-size:14px;color:#5b7a6e}
 @media (max-width:640px){.sc-player{padding:14px}.pl-simple h1{font-size:34px}}
 </style></head><body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -872,12 +883,92 @@
   var KEY='dm-scenario-v1';
   var state={minutes:120,current:'s1',playing:false,step:{},stepKey:{},done:{},
              attended:{},passed:{},answers:{},firstTry:{},missed:{},drafts:{},
-             exitScore:{},exitAttempts:{},elapsed:{},noMic:{},skill:{},skillResults:{}};
+             exitScore:{},exitAttempts:{},elapsed:{},noMic:{},skill:{},skillResults:{},writeAttempts:{},writeRewrites:{},speakAttempts:{}};
   var playStartedAt=null;
+  var liveRecordings={}; /* object URLs, current page session only, never persisted */
+  var storageOK=true;
   try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');
     Object.keys(state).forEach(function(k){if(s[k]!==undefined)state[k]=s[k];});
-  }catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  }catch(e){storageOK=false;}
+  /* Probe real writability: sandboxed preview iframes (opaque origin)
+     throw on localStorage access, so progress would silently vanish on
+     close. Never ignore that: warn in Darija + offer export/import. */
+  try{localStorage.setItem(KEY+'-probe','1');localStorage.removeItem(KEY+'-probe');}
+  catch(e){storageOK=false;}
+  /* v14: a write+read probe inside an embedded preview proves nothing
+     about persistence between opens: Muse's preview panel accepted
+     storage ops yet lost duration/step on close+reopen (audited).
+     Conservative context check: any iframe embedding, opaque/null
+     origin, or non-http(s)/file protocol = preview context where the
+     save promise must NOT be shown; warn export-before-close instead.
+     Only a top-level page (downloaded file in a normal browser, or
+     the https site) may promise same-browser persistence. */
+  var embeddedPreview=false;
+  try{embeddedPreview=(window.self!==window.top);}catch(e){embeddedPreview=true;}
+  try{
+    var org=window.location.origin;
+    if(!org||org==='null')embeddedPreview=true;
+    if(['http:','https:','file:'].indexOf(window.location.protocol)<0)
+      embeddedPreview=true;
+  }catch(e){embeddedPreview=true;}
+  function persistenceTrusted(){return storageOK&&!embeddedPreview;}
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state));}
+    catch(e){
+      if(storageOK){storageOK=false;
+        if(!document.querySelector('[data-sc-storage-warn]'))render();}
+    }
+  }
+  function storageWarnHtml(){
+    if(embeddedPreview)return '<div class="sc-storage-warn" data-sc-storage-warn data-sc-embedded-preview role="alert">'
+      +'<b>تنبيه مهم: نتا دابا في معاينة مضمنة، والتقدم هنا ما مضمونش يبقى.</b> '
+      +'حتى إلا بان ليك الحفظ خدام دابا، ملي تسد هاد المعاينة وتعاود تفتحها المدة والخطوة والأجوبة والمسودات يقدرو يضيعو وترجع للبداية. '
+      +'<b>قبل ما تسد، صدّر كود التقدم من لتحت واحتفظ بيه</b>، ومن بعد استوردو في النسخة اللي غادي تكمل فيها. '
+      +'للدراسة والرجوع نهار آخر: <b>نزّل ملف الحصص وفتحو في متصفح عادي</b> '
+      +'(Chrome ولا غيرو) وخليه عندك، وعاود فتح نفس الملف في نفس المتصفح كل مرة، '
+      +'ولا استعمل رابط الموقع المنشور في متصفح عادي.</div>';
+    if(storageOK)return '<p class="sc-state" data-sc-storage-ok>التقدم كيتحفظ في هاد المتصفح: عاود فتح نفس الملف ولا نفس الرابط في نفس المتصفح باش تكمل من فين وقفتي. متصفح ولا جهاز آخر ما كيشوفش هاد الحفظ، استعمل كود التقدم لتحت باش تنقلو.</p>';
+    return '<div class="sc-storage-warn" data-sc-storage-warn role="alert">'
+      +'<b>تنبيه مهم: هاد المعاينة ما كتحفظش التقدم.</b> '
+      +'إلا سديتيها ورجعتي، المدة والخطوة والأجوبة والمسودات غادي يضيعو. '
+      +'باش تتعلم وترجع تكمل نهار آخر: <b>نزّل ملف الحصص وفتحو في متصفح عادي</b> '
+      +'(Chrome ولا غيرو) وخليه عندك، وعاود فتح نفس الملف في نفس المتصفح كل مرة. '
+      +'ولا قبل ما تسد، صدّر كود التقدم من لتحت واحتفظ بيه، ومن بعد استوردو في الملف المنزّل.</div>';
+  }
+  function progressToolsHtml(){
+    return '<details class="sc-progress-tools" data-sc-progress-tools>'
+      +'<summary>حفظ ونقل التقدم (تصدير / استيراد)</summary>'
+      +'<p>التصدير كيعطيك كود فيه المدة والحصة والخطوة والأجوبة والمسودات والنتائج. '
+      +'انسخو واحتفظ بيه، والصقو هنا في أي نسخة أخرى واضغط استيراد باش ترجع لنفس النقطة.</p>'
+      +'<textarea id="scProgressCode" placeholder="كود التقدم كيبان هنا من بعد التصدير، ولا الصق كود قديم هنا للاستيراد"></textarea>'
+      +'<div><button type="button" data-sc-export>صدّر كود التقدم</button>'
+      +'<button type="button" data-sc-download-progress>نزّل ملف التقدم</button>'
+      +'<button type="button" data-sc-import>استورد الكود الملصق</button>'
+      +'<label>ولا استورد من ملف: <input type="file" accept=".json,.txt" data-sc-import-file></label></div>'
+      +'<p class="sc-feedback hidden" data-sc-progress-msg></p></details>';
+  }
+  function progressMsg(t){
+    var el=document.querySelector('[data-sc-progress-msg]');
+    if(el){el.classList.remove('hidden');el.textContent=t;}
+  }
+  function exportProgressCode(){
+    var payload={app:'deutsch-mastery-progress',version:D.version,
+      exportedAt:new Date().toISOString(),state:state};
+    return 'DM1.'+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  }
+  function importProgressCode(code){
+    code=String(code||'').trim();
+    if(code.indexOf('DM1.')===0)code=code.slice(4);
+    var payload=JSON.parse(decodeURIComponent(escape(atob(code))));
+    if(!payload||payload.app!=='deutsch-mastery-progress'||!payload.state)
+      throw new Error('bad progress code');
+    Object.keys(state).forEach(function(k){
+      if(payload.state[k]!==undefined)state[k]=payload.state[k];});
+    save();render();
+    progressMsg(persistenceTrusted()
+      ?'تم استيراد التقدم وحفظو في هاد المتصفح. كمل من فين وقفتي.'
+      :'تم استيراد التقدم لهاد الجلسة فقط: هاد المعاينة ما مضمونش تحفظ، صدّر الكود قبل ما تسد.');
+  }
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function sess(id){return D.sessions.filter(function(x){return x.id===id;})[0];}
@@ -947,6 +1038,14 @@
         return '<button type="button" class="sc-opt" data-sc-choice="'+esc(it.id)
           +'" data-value="'+esc(o)+'"><span class="pl-de">'+esc(o)+'</span></button>';
       }).join('');
+    }else if(it.type==='listenmcq'){
+      h+='<div class="sc-audiobar"><button type="button" data-sc-playone="'+esc(it.audioFile||'')
+        +'" data-sc-speak="'+esc(it.audioText||'')+'">اسمع المقطع الجديد</button></div>'
+        +'<p class="tiny">النص مخبي حتى تجاوب: النقطة كتتحسب من السماع، ماشي من القراءة.</p>'
+        +it.options.map(function(o){
+          return '<button type="button" class="sc-opt" data-sc-choice="'+esc(it.id)
+            +'" data-value="'+esc(o)+'"><span class="pl-de">'+esc(o)+'</span></button>';
+        }).join('');
     }else if(it.type==='listenfill'){
       h+='<div class="sc-audiobar"><button type="button" data-sc-playone="'+esc(it.audioFile||'')
         +'" data-sc-speak="'+esc(it.audioText||'')+'">اسمع الرقم/الساعة</button></div>'
@@ -961,9 +1060,20 @@
       h+='<div class="sc-line"><span class="pl-de">'+esc(it.answer)+'</span>'+speakBtn(it.answer,it.audioFile)+'</div>'
         +'<button type="button" class="sc-opt" data-sc-said="'+esc(it.id)+'">قلتها بصوت عالي ✓</button>';
     }else if(it.type==='write'){
+      var examW=!!it.examWrite;
+      var attSaved=!!(state.writeAttempts&&state.writeAttempts[it.id]);
+      var firstAtt=attSaved?state.writeAttempts[it.id]:null;
+      var rewriteAtt=(state.writeRewrites&&state.writeRewrites[it.id])||null;
       h+='<textarea class="sc-write" dir="ltr" data-sc-draft="'+esc(it.id)
         +'" placeholder="Schreib hier auf Deutsch …">'+esc(state.drafts[it.id]||'')+'</textarea>'
-        +'<button type="button" class="sc-opt" data-sc-reveal="model-'+esc(it.id)+'">شوف الجواب النموذجي وقارن</button>'
+        +(examW?'<p class="tiny">كتابة اختبار مستقلة: نموذج التصحيح مخبي حتى تحفظ محاولتك الأولى صراحة.</p>'
+               +'<button type="button" class="sc-opt" data-sc-saveattempt="'+esc(it.id)+'">'
+               +(attSaved?'حفظ إعادة الصياغة منفصلة (المحاولة الأولى ثابتة)':'حفظ المحاولة الأولى')+'</button>'
+               +(firstAtt?'<p class="tiny">محاولتك الأولى قبل النموذج (ثابتة، ما كتبدلش): <span class="pl-de">'+esc(firstAtt.text)+'</span></p>':'')
+               +(rewriteAtt?'<p class="tiny">إعادة الصياغة من بعد النموذج (محفوظة منفصلة): <span class="pl-de">'+esc(rewriteAtt.text)+'</span></p>':'')
+               +'<button type="button" class="sc-opt" data-sc-reveal="model-'+esc(it.id)
+               +'" data-sc-exammodel="'+esc(it.id)+'">شوف نموذج التصحيح وقارن (من بعد المحاولة الأولى)</button>'
+              :'<button type="button" class="sc-opt" data-sc-reveal="model-'+esc(it.id)+'">شوف نموذج التدريب وقارن</button>')
         +'<div class="sc-feedback hidden" id="model-'+esc(it.id)+'"><p class="pl-de">'
         +esc(it.answer)+'</p>'
         +((it.variants||[]).length?'<p>صيغ صحيحة أخرى مقبولة:</p>'
@@ -971,7 +1081,15 @@
         +'<p>معيار التصحيح الذاتي: '+esc((it.criteria||[]).join(' · '))+'</p></div>';
     }
     h+='<p class="sc-feedback hidden" data-sc-feedback="'+esc(it.id)+'"></p>'
-      +'<div data-sc-retryslot="'+esc(it.id)+'"></div></div>';
+      /* Restore the eligible alternative from saved state on resume:
+         base answered wrong (firstTry locked false) -> the retry must be
+         shown again after leaving/reloading, not only in the click that
+         revealed it. Its own first answer stays locked by feedback(). */
+      +'<div data-sc-retryslot="'+esc(it.id)+'">'
+      +((state.firstTry[it.id]===false&&it.retry)
+        ? teacher('محاولة جديدة بمعلومات مختلفة، جرب بوحدك:')+exerciseHtml(it.retry)
+        : '')
+      +'</div></div>';
     return h;
   }
   function blockHtml(b,session,step){
@@ -1020,16 +1138,30 @@
     }
     if(b.type==='record'){
       var nomic=state.noMic[session.id];
+      var examS=!!b.examSpeak;
+      var speakAtt=(state.speakAttempts&&state.speakAttempts[session.id])||null;
       return teacher(b.prompt)
+        +(examS?'<p class="tiny">مهمة هضرة مستقلة ديال الاختبار: ما كاينة حتى جملة جواب جاهزة قبل المحاولة. نموذج التصحيح كيتحل غير من بعد تسجيل مكتمل، ولا إقرار صريح أنك هضرتي بصوت عالي في وضع بلا مايك. التقييم ذاتي بوضوح، ماشي نقطة موضوعية.</p>'
+               :'<p class="tiny">محاكاة موجهة للتدريب: جرب بصوتك أولاً، من بعد قارن مع نموذج التدريب.</p>')
         +'<p><button type="button" class="sc-recbtn" data-sc-record>سجل صوتك</button> '
         +'<button type="button" class="sc-recbtn hidden" data-sc-stop>وقف التسجيل</button> '
         +'<button type="button" class="sc-recbtn" data-sc-nomic>بلا ميكروفون: غادي نهضر بصوت عالي</button></p>'
-        +'<audio controls class="hidden" data-sc-audio style="width:100%"></audio>'
+        +((examS&&nomic&&!speakAtt)?'<p><button type="button" class="sc-opt" data-sc-spokendeclare>هضرت بصوت عالي، ساليت المحاولة بلا مايك</button></p>':'')
+        +(speakAtt?'<p class="tiny">محاولة الهضرة مسجلة: '+(speakAtt.mode==='nomic'
+          ?'إقرار صريح بالهضرة بصوت عالي بلا مايك (ما كاين حتى تسجيل تراجع)'
+          :'محاولة التسجيل تمت وتسجلات. '+(liveRecordings[session.id]
+             ?'التسجيل قابل للسماع في هاد الجلسة الحالية بالمشغل لتحت.'
+             :'التسجيل ما بقاش قابل للسماع دابا: كيبقى غير في الجلسة اللي تسجل فيها، وما محفوظش من بعد ما تخرج وترجع.'))
+          +' المقارنة تقييم ذاتي كتأكدو نتا بنفسك، والمشغل ما كيتتبعش تشغيل التسجيل ولا المقارنة.</p>':'')
+        +'<audio controls class="'+(liveRecordings[session.id]?'':'hidden')+'" data-sc-audio style="width:100%"'
+        +(liveRecordings[session.id]?' src="'+esc(liveRecordings[session.id])+'"':'')+'></audio>'
         +'<p class="tiny" data-sc-recnote>'
-        +(nomic?'وضع بلا ميكروفون مفعل: هضر بصوت عالي وقارن مع النموذج من بعد. هادا تدريب ذاتي مشروع، وما كيقفل عليك حتى تعلم.'
+        +(nomic?'وضع بلا ميكروفون مفعل: هضر بصوت عالي، أعلن أنك ساليتي المحاولة، وقارن مع النموذج من بعد. هادا تقييم ذاتي مشروع، وما كيقفل عليك حتى تعلم.'
                :'تصحيح ذاتي: سجل، سمع راسك، وقارن مع النموذج من بعد. ما كاين لا أستاذ لا AI كيسمعك ولا كيقيمك هنا.')
         +'</p>'
-        +'<button type="button" class="sc-opt" data-sc-reveal="rec-model-'+session.id+'-'+esc(step.key)+'">شوف النموذج من بعد ما تجرب</button>'
+        +'<button type="button" class="sc-opt" data-sc-reveal="rec-model-'+session.id+'-'+esc(step.key)+'"'
+        +(examS?' data-sc-speakmodel="'+session.id+'"':'')+'>'
+        +(examS?'شوف نموذج التصحيح من بعد المحاولة':'شوف نموذج التدريب من بعد ما تجرب')+'</button>'
         +'<div class="sc-feedback hidden" id="rec-model-'+session.id+'-'+esc(step.key)+'">'
         +'<div class="sc-line"><span class="pl-de">'+esc(b.model)+'</span>'+speakBtn(b.model,b.audioFile)+'</div></div>';
     }
@@ -1042,11 +1174,19 @@
     }
     if(b.type==='form'){
       return '<h4>'+esc(b.title)+'</h4>'+b.fields.map(function(f){
-        var id=session.id+'-form-'+f;
+        var id='form-'+session.id+'-'+f;
+        var legacyId=session.id+'-form-'+f;
         return '<label class="sc-field">'+esc(f)+'<input dir="ltr" data-sc-draft="'+esc(id)
-          +'" value="'+esc(state.drafts[id]||'')+'"></label>';
+          +'" value="'+esc(state.drafts[id]||state.drafts[legacyId]||'')+'"></label>';
       }).join('')
-      +'<button type="button" class="sc-opt" data-sc-reveal="form-model-'+session.id+'">شوف مثال وقارن</button>'
+      +(b.examWrite?'<p class="tiny">استمارة اختبار: المثال مخبي حتى تحفظ محاولتك الأولى صراحة، والمحاولة الأولى ثابتة من بعد الحفظ.</p>'
+        +'<button type="button" class="sc-opt" data-sc-saveattempt="form-'+session.id+'">'
+        +((state.writeAttempts&&state.writeAttempts['form-'+session.id])?'حفظ إعادة الصياغة منفصلة (المحاولة الأولى ثابتة)':'حفظ المحاولة الأولى')+'</button>'
+        +((state.writeAttempts&&state.writeAttempts['form-'+session.id])?'<p class="tiny">محاولتك الأولى قبل النموذج (ثابتة، ما كتبدلش): <span class="pl-de">'+esc(state.writeAttempts['form-'+session.id].text)+'</span></p>':'')
+        +((state.writeRewrites&&state.writeRewrites['form-'+session.id])?'<p class="tiny">إعادة الصياغة من بعد النموذج (محفوظة منفصلة): <span class="pl-de">'+esc(state.writeRewrites['form-'+session.id].text)+'</span></p>':'')
+        +'<button type="button" class="sc-opt" data-sc-reveal="form-model-'+session.id
+        +'" data-sc-exammodel="form-'+session.id+'">شوف نموذج التصحيح وقارن (من بعد المحاولة الأولى)</button>'
+        :'<button type="button" class="sc-opt" data-sc-reveal="form-model-'+session.id+'">شوف مثال التدريب وقارن</button>')
       +'<div class="sc-feedback hidden" id="form-model-'+session.id+'"><p class="pl-de">'
       +esc(b.model)+'</p><p>معيار التصحيح الذاتي: '+esc(b.criteria.join(' · '))+'</p></div>';
     }
@@ -1058,7 +1198,7 @@
     if(!ids.length)return '';
     var items=ids.map(function(id){var it=findItem(id);
       return it&&it.retry?it.retry:it;}).filter(function(it){
-      return it&&(it.type==='mcq'||it.type==='fill');});
+      return it&&(it.type==='mcq'||it.type==='fill'||it.type==='listenmcq'||it.type==='listenfill');});
     if(!items.length)return '';
     return teacher('قبل الجديد: هادو أخطاء من حصص فاتو. عاود جربهم دابا بوحدك:')
       +items.map(exerciseHtml).join('');
@@ -1068,7 +1208,35 @@
     function norm(v){return v===true?{checked:true,criteria:{}}:(v||{checked:false,criteria:{}});}
     return {speak:norm(st.speak),write:norm(st.write)};
   }
+  /* Required exam production tasks: writing completion needs a saved
+     FIRST attempt for every examWrite task (form + paragraph in s8,
+     paragraph elsewhere); speaking completion in a unit/level test
+     needs a completed recording or explicit no-mic spoken declaration.
+     Checking criteria alone can never complete production. */
+  function requiredWriteIds(x){
+    var ids=[];
+    x.steps.forEach(function(st){st.blocks.forEach(function(b){
+      if(b.examWrite&&b.type==='form'&&ids.indexOf('form-'+x.id)<0)ids.push('form-'+x.id);
+      (b.items||[]).forEach(function(it){
+        if(it.examWrite&&ids.indexOf(it.id)<0)ids.push(it.id);});
+    });});
+    return ids;
+  }
+  function writeAttemptDone(x){
+    var ids=requiredWriteIds(x);
+    if(!ids.length)return true;
+    return ids.every(function(id){
+      var a=state.writeAttempts&&state.writeAttempts[id];
+      return !!(a&&a.text&&String(a.text).trim());});
+  }
+  function speakAttemptDone(x){
+    if(!x.unitExam)return true;
+    var a=state.speakAttempts&&state.speakAttempts[x.id];
+    return !!(a&&(a.mode==='record'||a.mode==='nomic'));
+  }
   function skillDone(x,kind){
+    if(kind==='write'&&!writeAttemptDone(x))return false;
+    if(kind==='speak'&&!speakAttemptDone(x))return false;
     var crit=(x.skillCriteria&&x.skillCriteria[kind])||[];
     var st=skillState(x)[kind];
     if(st.checked===true&&!crit.length)return true;
@@ -1092,20 +1260,29 @@
       if(!items.length)return null;
       var first=items.filter(function(it){return state.firstTry[it.id]===true;}).length;
       var latest=items.filter(function(it){
-        return state.answers[it.id]===true||state.answers[it.id+'-retry']===true;}).length;
+        if(state.answers[it.id]===true)return true;
+        /* listening point via retry ONLY from a new-audio retry;
+           a text alternative is review and never counts as listening */
+        if(it.skill==='listening'&&!(it.retry&&(it.retry.type==='listenmcq'||it.retry.type==='listenfill')))return false;
+        return state.answers[it.id+'-retry']===true&&state.firstTry[it.id+'-retry']!==false;}).length;
       return {first:first+'/'+items.length,latest:latest+'/'+items.length,
               ids:items.map(function(it){return it.id;})};
     }
     var general=[],listening=[],reading=[];
     exitStep.blocks.forEach(function(b){(b.items||[]).forEach(function(it){
       if(it.type!=='mcq'&&it.type!=='fill'&&it.type!=='listenfill')return;
+      if((it.t||30)>state.minutes)return; /* denominator = shown tasks only */
       if(it.skill==='listening')listening.push(it);
       else if(it.skill==='reading')reading.push(it);
       else general.push(it);});});
     var res={general:score(general),listening:score(listening),reading:score(reading),
       writing:{type:'تقييم ذاتي',done:skillDone(x,'write'),
+               attemptSaved:writeAttemptDone(x),requiredTasks:requiredWriteIds(x),
                criteria:(x.skillCriteria&&x.skillCriteria.write)||[]},
       speaking:{type:'تقييم ذاتي',done:skillDone(x,'speak'),
+                attemptDone:speakAttemptDone(x),
+                attemptMode:(state.speakAttempts&&state.speakAttempts[x.id]
+                             ?state.speakAttempts[x.id].mode:null),
                 noMic:!!state.noMic[x.id],
                 note:state.noMic[x.id]?'بدون مايك — تقييم ذاتي، التسجيل ما تراجعش'
                                        :'تقييم ذاتي بالتسجيل وإعادة الاستماع، ما تراجعش من أستاذ ولا AI',
@@ -1115,11 +1292,40 @@
     state.skillResults[x.id]=res;
     return res;
   }
+  /* First exam writing attempt is IMMUTABLE once saved (it is what the
+     learner wrote before seeing the model). A later save is a rewrite,
+     recorded separately in writeRewrites; it never replaces the first. */
+  /* Collect draft text for a save-attempt button from the actual
+     rendered inputs. Form fields are form-<session>-<field> and the
+     button aid is form-<session>; legacy drafts used
+     <session>-form-<field> and are still collected. */
+  function collectDraftText(aid,els){
+    var legacyPrefix=(aid.indexOf('form-')===0)?aid.slice(5)+'-form-':null;
+    var parts=[];
+    (els||[]).forEach(function(el){
+      var d=el.id,v=String(el.value==null?'':el.value).trim();
+      if(!v)return;
+      if(d===aid){parts.push(v);return;}
+      if(d.indexOf(aid+'-')===0){parts.push(d.slice(aid.length+1)+': '+v);return;}
+      if(legacyPrefix&&d.indexOf(legacyPrefix)===0){
+        parts.push(d.slice(legacyPrefix.length)+': '+v);}
+    });
+    return parts.join(' ');
+  }
+  function saveWriteAttempt(aid,txt){
+    state.writeAttempts=state.writeAttempts||{};
+    state.writeRewrites=state.writeRewrites||{};
+    txt=String(txt==null?'':txt).trim();
+    if(!txt)return 'empty';
+    if(state.writeAttempts[aid]){
+      state.writeRewrites[aid]={text:txt,at:Date.now()};save();return 'rewrite';}
+    state.writeAttempts[aid]={text:txt,at:Date.now()};save();return 'first';
+  }
   function renderHome(){
     var next=D.sessions.filter(function(x){return !state.passed[x.id];})[0]||D.sessions[0];
     var cur=sess(state.current)||next;
     var started=(state.step[cur.id]||0)>0;
-    var h='<div class="sc-times" role="group" aria-label="الوقت اليومي">'
+    var h=storageWarnHtml()+'<div class="sc-times" role="group" aria-label="الوقت اليومي">'
       +[30,60,90,120].map(function(m){
         return '<button type="button" data-sc-minutes="'+m+'"'
           +(m===state.minutes?' class="active"':'')+'>'+durLabel(m)+'</button>';
@@ -1137,6 +1343,7 @@
             +((state.skillResults&&state.skillResults[x.id]&&state.skillResults[x.id].listening)?' · سماع '+esc(state.skillResults[x.id].listening.latest)+' · قراءة '+esc(state.skillResults[x.id].reading.latest)+' · كتابة/هضرة: تقييم ذاتي':'')+'</span>':'')
           +'</span><span>'+durLabel(state.minutes)+'</span></button>';
       }).join('')+'</div>'
+      +progressToolsHtml()
       +'<p class="sc-version">إصدار '+esc(D.version)+'</p>'
       +'<details class="sc-map"><summary>خريطة الحصص واختبارات الخروج</summary>'
       +D.unitMap.map(function(u){
@@ -1179,12 +1386,17 @@
         +((x.unitExam)
           ? '<p><b>اختبار خروج عام</b> كيتحسب من 5 أسئلة عامة. '
             +'<b>نتيجة السماع</b> و<b>نتيجة القراءة</b> كل وحدة بوحدها من مهام جديدة خاصة بها. '
-            +'<b>الكتابة والهضرة: تقييم ذاتي</b> بالمعايير خطوة بخطوة، ماشي نقطة من الاختيار من متعدد.</p>'
+            +'<b>الكتابة والهضرة: تقييم ذاتي</b> بالمعايير خطوة بخطوة، ماشي نقطة من الاختيار من متعدد. '
+            +'مهام اختبار الوحدة كاملة في كل مدة مختارة: المدة كتبدل كمية التدريب، ماشي مهام الاختبار ولا حدوده الدنيا.</p>'
             +['speak','write'].map(function(kind){
               var crit=(x.skillCriteria&&x.skillCriteria[kind])||[];
               var st=skillState(x)[kind];
               return '<p><b>'+(kind==='speak'?'الهضرة — تقييم ذاتي':'الكتابة — تقييم ذاتي')+'</b>'
                 +(kind==='speak'&&state.noMic[x.id]?' (بدون مايك: التسجيل ما تراجعش)':'')+'</p>'
+                +(kind==='write'&&!writeAttemptDone(x)
+                  ?'<p class="tiny">الكتابة ما كتكملش بالمعايير بوحدها: خاص محاولة أولى محفوظة للمهمة المطلوبة أولاً، من بعد علم على المعايير.</p>':'')
+                +(kind==='speak'&&!speakAttemptDone(x)
+                  ?'<p class="tiny">الهضرة ما كتكملش بالمعايير بوحدها: خاص تسجيل مكتمل ولا إقرار صريح بالهضرة بصوت عالي بلا مايك أولاً.</p>':'')
                 +crit.map(function(c,i){
                   return '<label style="display:block;margin:6px 0"><input type="checkbox" data-sc-skillcrit="'+kind+':'+i+'"'
                     +((st.criteria&&st.criteria[i])?' checked':'')+'> '+esc(c)+'</label>';}).join('');
@@ -1194,7 +1406,7 @@
         +'<p class="sc-feedback hidden" data-sc-exitresult></p>';
     }
     document.getElementById('scenarioPlayer').innerHTML=
-      '<div class="sc-player"><h3>الحصة '+x.n+': '+esc(x.title)+' — '+durLabel(state.minutes)+'</h3>'
+      '<div class="sc-player">'+(persistenceTrusted()?'':storageWarnHtml())+'<h3>الحصة '+x.n+': '+esc(x.title)+' — '+durLabel(state.minutes)+'</h3>'
       +'<p>'+esc(x.situation)+'</p>'
       +'<p><b>هدف الحصة:</b> '+esc(x.goals.join(' · '))+'</p>'
       +'<p><b>'+esc(step.title)+'</b> · الخطوة '+(idx+1)+' من '+steps.length
@@ -1220,8 +1432,24 @@
   function feedback(id,ok,it){
     var el=document.querySelector('[data-sc-feedback="'+id+'"]');
     var isRetry=id.indexOf('-retry')>0;
+    /* First answer is LOCKED before the correction/transcript reveal.
+       Re-choosing after reading the revealed text is review only and
+       can never change the recorded result (listening alternative leak). */
+    if(state.firstTry[id]!==undefined){
+      state.answers[id]=state.firstTry[id];
+      if(el){el.classList.remove('hidden');
+        el.textContent='هادي مراجعة فقط: نتيجة أول جواب ثابتة ('
+          +(state.firstTry[id]?'صحيح ✓':'غلط')+') وما كتبدلش من بعد ما بان التصحيح'
+          +(it.type==='listenmcq'?' ونص المقطع':'')+'. '
+          +(ok?'اختيارك دابا صحيح للمراجعة، بلا ما يبدل النقطة. '
+              :'الجواب الصحيح: '+it.answer+'. ')
+          +(it.type==='listenmcq'?'نص المقطع: '+it.audioText+' ':'')
+          +(it.why||'');}
+      save();return;
+    }
     if(el){el.classList.remove('hidden');
       el.textContent=(ok?'صحيح ✓ مزيان! ':'ماشي هادي، ما شي مشكل. الجواب الصحيح: '+it.answer+'. ')
+        +(it.type==='listenmcq'?'نص المقطع اللي سمعتي: '+it.audioText+' ':'')
         +(it.why||'');}
     if(!isRetry){
       if(state.firstTry[id]===undefined)state.firstTry[id]=ok;
@@ -1236,9 +1464,12 @@
       }
       if(!ok&&it.retry){/* retry slot already added above */}
     }else{
-      state.answers[id]=ok;
+      if(state.firstTry[id]===undefined)state.firstTry[id]=ok;
+      state.answers[id]=state.firstTry[id];
       var base=id.replace(/-retry$/,'');
-      if(ok&&state.firstTry[base]===false){
+      var baseIt=findItem(base);
+      var audioRetry=(it.type==='listenmcq'||it.type==='listenfill');
+      if(state.firstTry[id]&&state.firstTry[base]===false&&!(baseIt&&baseIt.skill==='listening'&&!audioRetry)){
         state.answers[base]=true;
         if(state.missed[base])delete state.missed[base];
       }
@@ -1270,6 +1501,23 @@
   document.getElementById('viewSessions').addEventListener('click',function(ev){
     var t=ev.target;
     function closest(sel){return t.closest?t.closest(sel):null;}
+    if(closest('[data-sc-export]')){
+      var ta=document.getElementById('scProgressCode');
+      if(ta){ta.value=exportProgressCode();ta.focus();ta.select();}
+      progressMsg('هادا كود التقدم ديالك: انسخو واحتفظ بيه في بلاصة آمنة.');
+      return;}
+    if(closest('[data-sc-download-progress]')){
+      var blob=new Blob([exportProgressCode()],{type:'text/plain'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='deutsch-mastery-progress.txt';
+      document.body.appendChild(a);a.click();a.remove();
+      progressMsg('تنزّل ملف التقدم. إلا ما تنزّلش في هاد المعاينة، استعمل تصدير الكود وانسخو.');
+      return;}
+    if(closest('[data-sc-import]')){
+      var ta2=document.getElementById('scProgressCode');
+      try{importProgressCode(ta2?ta2.value:'');}
+      catch(e){progressMsg('هاد الكود ما صالحش: تأكد أنك لصقتي كود التقدم كامل.');}
+      return;}
     var minBtn=closest('[data-sc-minutes]');
     if(minBtn){releaseMic();stopAudio();
       state.minutes=Number(minBtn.getAttribute('data-sc-minutes'));save();render();return;}
@@ -1319,8 +1567,30 @@
       var fb=document.querySelector('[data-sc-feedback="'+it3.id+'"]');
       if(fb){fb.classList.remove('hidden');fb.textContent='مزيان ✓ '+(it3.why||'');}
       return;}
+    var saveAtt=closest('[data-sc-saveattempt]');
+    if(saveAtt){
+      var aid=saveAtt.getAttribute('data-sc-saveattempt');
+      var draftEls=[];
+      document.querySelectorAll('[data-sc-draft]').forEach(function(el){
+        draftEls.push({id:el.getAttribute('data-sc-draft'),value:el.value});});
+      var txt=collectDraftText(aid,draftEls);
+      if(!txt.trim()){saveAtt.textContent='كتب محاولتك الأولى أولاً، من بعد حفظها';return;}
+      var saveKind=saveWriteAttempt(aid,txt);
+      saveAtt.textContent=(saveKind==='rewrite'
+        ?'المحاولة الأولى بقات ثابتة كيف ما تحفظات قبل النموذج ✓ هاد الصياغة تحفظات منفصلة كإعادة صياغة من بعد النموذج'
+        :'المحاولة الأولى محفوظة وثابتة ✓ دابا تقدر تشوف نموذج التصحيح وتقارن');
+      return;}
     var reveal=closest('[data-sc-reveal]');
-    if(reveal){var el=document.getElementById(reveal.getAttribute('data-sc-reveal'));
+    if(reveal){
+      var speakModelId=reveal.getAttribute('data-sc-speakmodel');
+      if(speakModelId&&!(state.speakAttempts&&state.speakAttempts[speakModelId])){
+        reveal.textContent='نموذج التصحيح مخبي حتى تسالي محاولة الهضرة: سجل وكمل التسجيل، ولا أعلن أنك هضرتي بصوت عالي بلا مايك';
+        return;}
+      var examId=reveal.getAttribute('data-sc-exammodel');
+      if(examId&&!(state.writeAttempts&&state.writeAttempts[examId])){
+        reveal.textContent='نموذج التصحيح مخبي حتى تحفظ محاولتك الأولى صراحة';
+        return;}
+      var el=document.getElementById(reveal.getAttribute('data-sc-reveal'));
       if(el)el.classList.toggle('hidden');return;}
     var transcript=closest('[data-sc-transcript]');
     if(transcript){
@@ -1347,6 +1617,11 @@
         +'.sc-dialogue[data-deferred="1"] .sc-perline').forEach(function(e){e.classList.remove('hidden');});
       transcriptDef.classList.add('hidden');return;
     }
+    var spokenBtn=closest('[data-sc-spokendeclare]');
+    if(spokenBtn){
+      state.speakAttempts=state.speakAttempts||{};
+      state.speakAttempts[state.current]={mode:'nomic',at:Date.now()};
+      state.noMic[state.current]=true;save();render();return;}
     var nomicBtn=closest('[data-sc-nomic]');
     if(nomicBtn){releaseMic();state.noMic[state.current]=true;save();render();return;}
     var rec=closest('[data-sc-record]');
@@ -1385,9 +1660,12 @@
           var note2=document.querySelector('[data-sc-recnote]');
           if(audio&&myChunks.length){
             audio.src=URL.createObjectURL(new Blob(myChunks,{type:myType}));
+            liveRecordings[state.current]=audio.src;
             audio.classList.remove('hidden');
+            state.speakAttempts=state.speakAttempts||{};
+            state.speakAttempts[state.current]={mode:'record',at:Date.now()};save();
           }
-          if(note2)note2.textContent='سمع راسك وقارن مع النموذج. تصحيح ذاتي: ما كاين لا أستاذ لا AI كيقيمك هنا.';
+          if(note2)note2.textContent='محاولة التسجيل تمت. التسجيل قابل للسماع في هاد الجلسة الحالية بالمشغل: سمع راسك إلا بغيتي وقارن مع النموذج، والمقارنة تقييم ذاتي كتأكدو نتا. من بعد ما تخرج وترجع ما غاديش يبقى التسجيل متاح للسماع. ما كاين لا أستاذ لا AI كيقيمك هنا.';
           var recB=document.querySelector('[data-sc-record]');
           if(recB){recB.classList.remove('hidden');recB.textContent='عاود سجل';}
           var stopB2=document.querySelector('[data-sc-stop]');
@@ -1417,7 +1695,7 @@
         if((it.type==='mcq'||it.type==='fill'||it.type==='listenfill')&&!it.skill)scored.push(it);});});
       var first=scored.filter(function(it){return state.firstTry[it.id]===true;}).length;
       var latest=scored.filter(function(it){
-        return state.answers[it.id]===true||state.answers[it.id+'-retry']===true;}).length;
+        return state.answers[it.id]===true||(state.answers[it.id+'-retry']===true&&state.firstTry[it.id+'-retry']!==false);}).length;
       var att=state.exitAttempts[x2.id]||{};
       if(att.first===undefined)att.first=first+'/'+scored.length;
       att.latest=latest+'/'+scored.length;
@@ -1439,9 +1717,10 @@
             +' · نتيجة السماع: '+(skillRes.listening?skillRes.listening.latest:'—')
             +' · نتيجة القراءة: '+(skillRes.reading?skillRes.reading.latest:'—')
             +' · الحد الأدنى: عام '+(x2.passMinimums?x2.passMinimums.general:'4')+'، سماع '+(x2.passMinimums?x2.passMinimums.listening:'-')+'، قراءة '+(x2.passMinimums?x2.passMinimums.reading:'-')
-            +' · الهضرة: تقييم ذاتي '+(skillRes.speaking.done?'✓':'باقي')+(skillRes.speaking.noMic?' (بدون مايك، التسجيل ما تراجعش)':'')
-            +' · الكتابة: تقييم ذاتي '+(skillRes.writing.done?'✓':'باقي')+'.':'')
-        +(state.passed[x2.id]?' مزيان، اجتزت اختبار الوحدة ✓'
+            +' · إعلان التقييم الذاتي (ماشي نقطة موضوعية): الهضرة '+(skillRes.speaking.done?'معلنة مكتملة':'باقية')+(skillRes.speaking.noMic?' (بدون مايك، التسجيل ما تراجعش)':'')
+            +'، الكتابة '+(skillRes.writing.done?'معلنة مكتملة بمحاولة أولى محفوظة'
+              :(skillRes.writing.attemptSaved?'باقية':'باقية بلا محاولة أولى محفوظة، المعايير بوحدها ما كتكفيش'))+'.':'')
+        +(state.passed[x2.id]?' مزيان، اجتزت اختبار الوحدة: النتائج الموضوعية وصلات للحدود الدنيا وإعلان التقييم الذاتي مكتمل ✓'
           :' باقي ما تجتازش: راجع الأخطاء وعاود المحاولة. حضور الحصة بوحدو ما كيعنيش الاجتياز.');
       return;
     }
@@ -1469,6 +1748,13 @@
   });
   document.getElementById('viewSessions').addEventListener('change',function(ev){
     var t=ev.target;
+    if(t.hasAttribute&&t.hasAttribute('data-sc-import-file')&&t.files&&t.files[0]){
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{importProgressCode(String(reader.result||''));}
+        catch(e){progressMsg('هاد الملف ما فيهش كود تقدم صالح.');}};
+      reader.readAsText(t.files[0]);return;
+    }
     if(t.hasAttribute&&t.hasAttribute('data-sc-skillcrit')){
       var parts=t.getAttribute('data-sc-skillcrit').split(':');
       var sid2=state.current;state.skill[sid2]=state.skill[sid2]||{};
@@ -1484,6 +1770,8 @@
           var gl=parseScore(att2.latest);
           if(evaluateUnitPass(xx,gl,sr,skillDone(xx,'speak')&&skillDone(xx,'write')))
             state.passed[sid2]=true;
+          else delete state.passed[sid2];
+          sr.passed=!!state.passed[sid2];sr.generalLatest=gl;
         }}
       save();return;
     }
@@ -1494,6 +1782,21 @@
       state.drafts[t.getAttribute('data-sc-draft')]=t.value;save();
     }
   });
+  /* Recompute unit-test passed from saved data on load: a stale stored
+     «اجتزت» can never survive unchecked production criteria. */
+  D.sessions.forEach(function(x){
+    if(!x.unitExam)return;
+    var att=state.exitAttempts[x.id];
+    if(att&&att.latest){
+      var sr=computeSkillResults(x);
+      var gl=parseScore(att.latest);
+      if(evaluateUnitPass(x,gl,sr,skillDone(x,'speak')&&skillDone(x,'write')))
+        state.passed[x.id]=true;
+      else delete state.passed[x.id];
+      sr.passed=!!state.passed[x.id];sr.generalLatest=gl;
+    }
+  });
+  save();
   render();
 })();
 </script>
